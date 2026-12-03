@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de funciones y complejos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: maestro paciente, claro, sin apuro; ejemplos paso a paso.
+   IDEA: una carpeta de matemática en hoja cuadriculada, con anotaciones en birome roja.
+   PICTURE: gráficos vivos sobre cuadrícula; laboratorios con deslizadores para ver cada parámetro actuar.
+   COLOUR and TYPE: papel blanco, cuadrícula azul, birome azul y roja; de noche, pizarrón verde. Kalam para títulos, Atkinson Hyperlegible para leer.
+   LAYOUT: una columna de lectura, figuras anchas, índice de temas arriba, soluciones plegables. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f9fc,#14201c);--paper:light-dark(#ffffff,#1a2723);--ink:light-dark(#172033,#e6eee8);--mute:light-dark(#566177,#9fb2a8);
+--grid:light-dark(#dfe8f4,#26372f);--line:light-dark(#c8d5e6,#33463e);--blue:light-dark(#1f56a8,#8cc4ff);--red:light-dark(#cf2236,#ff7d88);
+--green:light-dark(#18805a,#6fdca6);--amber:light-dark(#a86200,#ffc966);--tint:light-dark(#edf3fb,#1f302a);--rtint:light-dark(#fdf0f1,#2c2426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:Kalam,"Comic Sans MS",cursive;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px);color:var(--blue)}
+h2{font-size:clamp(30px,4.5vw,42px);color:var(--blue);margin-top:.2em}
+h3{font-size:24px;margin-top:1.4em}
+p{margin:.6em 0}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+header{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.fig{position:relative;min-height:320px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.fig.hero{min-height:clamp(260px,38vw,380px)}
+.fig.sm{min-height:240px;margin:0}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--blue);color:var(--blue)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.box{background:var(--tint);border-radius:10px;padding:14px 18px;margin:16px 0}
+.box.red{background:var(--rtint)}
+.box>b:first-child{font-family:Kalam,cursive;font-size:21px;display:block;color:var(--blue)}
+.box.red>b:first-child{color:var(--red)}
+.ex{border:1.5px dashed var(--line);border-radius:10px;padding:14px 18px;margin:18px 0;background:var(--paper)}
+.ex>b:first-child{font-family:Kalam,cursive;font-size:21px;color:var(--red);display:block}
+ol,ul{padding-inline-start:1.4em}li{margin:.3em 0}
+table{border-collapse:collapse;width:100%;background:var(--paper);font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center;vertical-align:middle}
+th{background:var(--tint);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin:14px 0}
+.grid2 figure{margin:0}.grid2 figcaption{font-size:15px;color:var(--mute);margin-top:6px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:18px 0}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px;color:var(--red)}
+details>div{padding:0 18px 16px}
+.lab{border:2px solid var(--blue);border-radius:12px;padding:16px 18px;margin:22px 0;background:var(--paper)}
+.lab>b:first-child{font-family:Kalam,cursive;font-size:22px;color:var(--blue);display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px 18px;margin:10px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;color:var(--mute)}
+.ctl output{color:var(--ink);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+select,input[type=number]{font:16px inherit;font-family:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.out{background:var(--tint);border-radius:8px;padding:10px 14px;font-size:16px}
+.out div{margin:2px 0}
+.key{color:var(--red);font-weight:700}
+.why{background:var(--tint);border-radius:8px;padding:10px 14px;font-size:16px}
+.note{font-size:15px;color:var(--mute)}
+.ok{color:var(--green);font-weight:700}
+footer{color:var(--mute);font-size:15px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}th,td{padding:6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],macros:{sen:'\\operatorname{sen}'}},svg:{fontCache:'global'}};</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Funciones y números complejos, desde cero</h1>
+    <p class="lead">Guía de estudio para la intensificación de 6to (1er cuatrimestre 2026). Cada tema arranca de lo más básico, sigue con una receta paso a paso y un ejemplo resuelto, y cierra con los ejercicios de tu práctica resueltos.</p>
+    <div class="fig hero"><canvas data-p="hero" aria-label="Parábola, logaritmo y seno dibujados en una hoja cuadriculada"></canvas></div>
+  </div>
+</header>
+
+<nav aria-label="Temas"><div class="scroll">
+  <a href="#base">0 · Lo básico</a><a href="#cuadratica">1 · Cuadrática</a><a href="#logaritmica">2 · Logarítmica</a><a href="#racional">3 · Racional</a><a href="#trigonometrica">4 · Trigonométrica</a><a href="#complejos">5 · Complejos</a><a href="#examen">Para el examen</a>
+</div></nav>
+
+<main>
+<!-- ============ 0 BASE ============ -->
+<section class="band" id="base"><div class="wrap">
+<h2>0 · Palabras que vas a usar todo el tiempo</h2>
+<p>Una <b>función</b> es una regla que a cada número $x$ le asigna un único resultado $f(x)$ (también lo llamamos $y$). Por ejemplo, si $f(x)=x+3$, entonces $f(2)=5$. Cada par $(x;\,y)$ es un punto que se marca en el plano: así se arma el <b>gráfico</b>.</p>
+<table class="stack">
+<thead><tr><th>Concepto</th><th>Qué significa</th><th>Cómo se calcula</th></tr></thead>
+<tbody>
+<tr><td><b>Dominio</b></td><td>Los $x$ que puedo poner en la función sin romper nada.</td><td>Sacar los $x$ prohibidos: dividir por 0, logaritmo de algo $\le 0$.</td></tr>
+<tr><td><b>Imagen</b></td><td>Todos los resultados $y$ que la función llega a dar.</td><td>Se mira en el gráfico (de abajo hacia arriba).</td></tr>
+<tr><td><b>Raíz</b> (o cero)</td><td>Donde el gráfico corta al eje $x$.</td><td>Igualar $f(x)=0$ y despejar $x$.</td></tr>
+<tr><td><b>Ordenada al origen</b></td><td>Donde el gráfico corta al eje $y$.</td><td>Calcular $f(0)$.</td></tr>
+<tr><td><b>Asíntota</b></td><td>Una recta a la que el gráfico se acerca cada vez más pero nunca toca.</td><td>Depende de la función (lo vemos en cada tema).</td></tr>
+</tbody></table>
+<div class="box"><b>Cómo se escriben los conjuntos</b>
+$\mathbb{R}$ son todos los números reales. $\mathbb{R}-\{3\}$ quiere decir “todos menos el 3”. $(-2;\,+\infty)$ son los números mayores que $-2$ (el paréntesis indica que el $-2$ no entra). $[-3;\,1]$ va de $-3$ a $1$, incluyendo los dos (el corchete indica que sí entra).</div>
+</div></section>
+
+<!-- ============ 1 CUADRATICA ============ -->
+<section class="band" id="cuadratica" style="background:var(--paper)"><div class="wrap">
+<h2>1 · Función cuadrática</h2>
+
+<h3>¿Qué quiere decir “cuadrática”?</h3>
+<p>Primero, un repaso: $x^2$ (“$x$ al cuadrado”) significa $x\cdot x$. El numerito de arriba se llama <b>exponente</b> y dice cuántas veces se multiplica la $x$ por sí misma. Una $x$ sola es $x^1$ (exponente 1), y un número suelto como $5$ no tiene $x$ (exponente 0).</p>
+<p>Una función es <b>cuadrática</b> cuando <b>el exponente más grande que tiene la $x$ en toda la fórmula es 2</b>. Ese es el “como máximo”: puede haber términos con $x^1$ o números solos, pero ninguno con $x^3$, $x^4$, etc., y tiene que haber sí o sí uno con $x^2$.</p>
+<table class="stack">
+<thead><tr><th>Función</th><th>¿Es cuadrática?</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>$y=3x^2-2x+1$</td><td class="ok">Sí</td><td>El exponente más grande es 2.</td></tr>
+<tr><td>$y=-x^2+4$</td><td class="ok">Sí</td><td>Tiene $x^2$; que falte el término con $x$ no importa.</td></tr>
+<tr><td>$y=(x+3)^2$</td><td class="ok">Sí</td><td>Si hacés la cuenta queda $x^2+6x+9$.</td></tr>
+<tr><td>$y=2x+1$</td><td class="key">No</td><td>El exponente más grande es 1 (es una recta, función lineal).</td></tr>
+<tr><td>$y=x^3+x^2$</td><td class="key">No</td><td>Hay un $x^3$: el exponente más grande es 3.</td></tr>
+</tbody></table>
+<p>Toda cuadrática se puede escribir así:</p>
+<p style="text-align:center">$f(x)=a\,x^2+b\,x+c$</p>
+<p>donde $a$, $b$ y $c$ son números: $a$ es el que multiplica a $x^2$, $b$ el que multiplica a $x$, y $c$ el número suelto. Ejemplos:</p>
+<ul>
+<li>$y=3x^2-2x+1$ → $a=3$, $b=-2$, $c=1$ (el signo va con el número).</li>
+<li>$y=-x^2+4$ → $a=-1$ (el $-$ solo equivale a $-1$), $b=0$ (no hay término con $x$), $c=4$.</li>
+<li>$y=x^2-5x$ → $a=1$, $b=-5$, $c=0$.</li>
+</ul>
+<p>La única condición es $a\neq0$: si $a$ fuera 0, el $x^2$ desaparece y ya no es cuadrática.</p>
+
+<h3>Cómo se ve: armamos el gráfico punto por punto</h3>
+<p>Para dibujar una función, elegís valores de $x$, calculás $y$ y marcás los puntos $(x;\,y)$. Hagámoslo con la más simple, $y=x^2$:</p>
+<div class="scroll"><table>
+<thead><tr><th>$x$</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr></thead>
+<tbody><tr><th>$y=x^2$</th><td>$(-2)^2=4$</td><td>$(-1)^2=1$</td><td>$0^2=0$</td><td>$1^2=1$</td><td>$2^2=4$</td></tr></tbody></table></div>
+<p>Uniendo los puntos aparece una forma de U: eso es una <b>parábola</b>. Fijate que $x=2$ y $x=-2$ dan lo mismo (4): un número negativo al cuadrado da positivo. Por eso la parábola es <b>simétrica</b>, como un espejo.</p>
+<div class="fig" style="min-height:260px"><canvas data-p="qb" aria-label="Parábola y = x² con sus puntos"></canvas></div>
+
+<h3>Sus partes, sacadas de una tabla</h3>
+<p>Ahora con una más completa, $y=x^2-6x+5$. Calculo $y$ para varios $x$. Por ejemplo, para $x=2$: $2^2-6\cdot2+5=4-12+5=-3$.</p>
+<div class="scroll"><table>
+<thead><tr><th>$x$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr></thead>
+<tbody><tr><th>$y$</th><td>5</td><td class="key">0</td><td>−3</td><td class="key">−4</td><td>−3</td><td class="key">0</td><td>5</td></tr></tbody></table></div>
+<p>Mirando solo esta tabla ya aparecen todas las partes:</p>
+<ul>
+<li><b>Vértice:</b> es el punto más bajo de la U (o el más alto, si la parábola está dada vuelta). En la tabla, el $y$ más chico es $-4$ y pasa en $x=3$. Entonces el vértice es el punto $(3;\,-4)$.<br>
+Se escribe $V=(x_v;\,y_v)$: el subíndice $v$ significa “del vértice”. $x_v$ es la $x$ del vértice (acá 3) e $y_v$ es la $y$ del vértice (acá −4). Es solo un nombre para no confundir esas coordenadas con cualquier otro punto.</li>
+<li><b>Eje de simetría:</b> mirá la tabla de a pares alrededor de $x=3$: en 2 y 4 da −3, en 1 y 5 da 0, en 0 y 6 da 5. Los valores se repiten como en un espejo cuyo centro es la recta vertical $x=3$. Esa recta es el eje de simetría y <b>siempre pasa por el vértice</b>.</li>
+<li><b>Raíces:</b> son los puntos donde la parábola toca el eje $x$, o sea, donde $y=0$. En la tabla: $x=1$ y $x=5$. Se llaman $x_1$ y $x_2$.</li>
+<li><b>Ordenada al origen:</b> donde toca el eje $y$, o sea, cuando $x=0$. En la tabla: $y=5$.</li>
+</ul>
+<div class="fig"><canvas data-p="qe" aria-label="Parábola y = x² − 6x + 5 con vértice, raíces y ordenada"></canvas></div>
+<p>El problema: no siempre vas a tener la suerte de que la tabla “caiga” justo en el vértice o en las raíces. Por eso existen fórmulas para encontrarlos directamente. Las vemos una por una, con su porqué.</p>
+
+<h3>Hacia dónde abre: el número $a$</h3>
+<p>Si $a&gt;0$, la parábola abre para arriba (∪) y el vértice es el punto más bajo. Si $a&lt;0$, abre para abajo (∩) y el vértice es el más alto.</p>
+<p class="why"><b>¿Por qué?</b> Cuando $x$ es muy grande (positivo o negativo), $x^2$ es enorme y le gana a todo lo demás. Si $a$ es positivo, $a\cdot x^2$ es un número enorme positivo: las puntas suben. Si $a$ es negativo, es enorme negativo: las puntas bajan.</p>
+
+<h3>Ordenada al origen: siempre es $c$</h3>
+<p class="why"><b>¿Por qué?</b> La ordenada es el valor de $y$ cuando $x=0$. Reemplazo: $f(0)=a\cdot0^2+b\cdot0+c=0+0+c=c$.<br>Ejemplo: en $y=x^2-6x+5$, $c=5$. Coincide con la tabla.</p>
+
+<h3>El vértice: $x_v=\dfrac{-b}{2a}$</h3>
+<p><b>Paso a paso:</b></p>
+<ol>
+<li>Identificás $a$ y $b$.</li>
+<li>Calculás $x_v=\dfrac{-b}{2a}$. Ojo: $-b$ es “el $b$ con el signo cambiado”. Si $b=-6$, entonces $-b=6$.</li>
+<li>Calculás $y_v$ <b>reemplazando $x_v$ en la función</b>.</li>
+</ol>
+<p class="why"><b>¿Por qué $y_v$ se calcula reemplazando?</b> Porque el vértice es un punto de la parábola, y cualquier punto de la parábola cumple la fórmula: si sabés su $x$, la fórmula te da su $y$.</p>
+<p class="why"><b>¿De dónde sale $\frac{-b}{2a}$?</b> Por la simetría, el vértice está justo en el medio de dos puntos que tengan la misma altura. Busquemos dos puntos fáciles: los que tienen la misma altura que la ordenada, $y=c$.<br>
+$ax^2+bx+c=c \;\Rightarrow\; ax^2+bx=0 \;\Rightarrow\; x\,(ax+b)=0$ (saqué $x$ como factor común).<br>
+Un producto da 0 cuando alguno de los dos es 0: o $x=0$, o $ax+b=0 \Rightarrow x=\frac{-b}{a}$.<br>
+El medio entre $0$ y $\frac{-b}{a}$ es su promedio: $\dfrac{0+\frac{-b}{a}}{2}=\dfrac{-b}{2a}$. Esa es la fórmula.</p>
+<div class="ex"><b>Ejemplo: vértice de $y=x^2-6x+5$</b>
+<ol>
+<li>$a=1$, $b=-6$.</li>
+<li>$x_v=\dfrac{-(-6)}{2\cdot1}=\dfrac{6}{2}=3$. (Menos por menos da más.)</li>
+<li>$y_v=3^2-6\cdot3+5=9-18+5=-4$.</li>
+<li>Vértice: $V=(3;\,-4)$. Es lo mismo que vimos en la tabla.</li>
+</ol></div>
+
+<h3>Las raíces: la fórmula resolvente</h3>
+<p>Las raíces son los $x$ donde $y=0$, así que hay que resolver la ecuación $ax^2+bx+c=0$. No se puede despejar $x$ “pasando de término” como en una ecuación común (la $x$ aparece dos veces, una al cuadrado), así que se usa esta fórmula, que hay que saberse de memoria:</p>
+<p style="text-align:center">$x_{1,2}=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$</p>
+<p>El signo $\pm$ significa que la cuenta se hace <b>dos veces</b>: una con $+$ (da $x_1$) y otra con $-$ (da $x_2$).</p>
+<p><b>Paso a paso:</b></p>
+<ol>
+<li>Calculá primero lo que va dentro de la raíz: $\Delta=b^2-4ac$ (se lee “delta”, se llama <b>discriminante</b>).</li>
+<li>Mirá cuánto dio:
+<ul><li>$\Delta&gt;0$ → dos raíces distintas (la parábola corta el eje $x$ en dos lugares).</li>
+<li>$\Delta=0$ → una sola raíz (el vértice apoya justo en el eje $x$).</li>
+<li>$\Delta&lt;0$ → no hay raíces: no existe la raíz cuadrada de un número negativo. La parábola no toca el eje $x$.</li></ul></li>
+<li>Si $\Delta\ge0$, sacá $\sqrt{\Delta}$ y hacé la cuenta con $+$ y con $-$.</li>
+</ol>
+<div class="box red"><b>Cuidado con $b^2$ cuando $b$ es negativo</b>
+Si $b=-6$, entonces $b^2=(-6)^2=(-6)\cdot(-6)=36$, <b>positivo</b>. Escribí siempre el paréntesis para no equivocarte.</div>
+<div class="ex"><b>Ejemplo: raíces de $y=x^2-6x+5$</b>
+<ol>
+<li>$a=1$, $b=-6$, $c=5$.</li>
+<li>$\Delta=(-6)^2-4\cdot1\cdot5=36-20=16$. Como $16&gt;0$, hay dos raíces.</li>
+<li>$\sqrt{16}=4$.</li>
+<li>$x=\dfrac{-(-6)\pm4}{2\cdot1}=\dfrac{6\pm4}{2}$.</li>
+<li>Con $+$: $x_1=\dfrac{6+4}{2}=\dfrac{10}{2}=5$. Con $-$: $x_2=\dfrac{6-4}{2}=\dfrac{2}{2}=1$.</li>
+<li>Raíces: $1$ y $5$. Igual que en la tabla.</li>
+</ol></div>
+<div class="ex"><b>Ejemplo sin raíces: $y=x^2+1$</b>
+<p>$a=1$, $b=0$, $c=1$. $\Delta=0^2-4\cdot1\cdot1=-4$. Es negativo, así que no hay raíces. Tiene sentido: $x^2$ nunca es negativo, entonces $x^2+1$ es siempre 1 o más; nunca llega a 0.</p></div>
+
+<h3>Las tres formas de escribir la misma función</h3>
+<p>Una misma parábola se puede escribir de tres maneras. Son <b>la misma función</b> (dan los mismos resultados para cada $x$), pero cada una deja ver algo distinto sin hacer cuentas:</p>
+<table class="stack">
+<thead><tr><th>Forma</th><th>Cómo es</th><th>Ejemplo (la misma parábola)</th><th>Qué se ve directo</th></tr></thead>
+<tbody>
+<tr><td><b>Polinómica</b></td><td>$y=ax^2+bx+c$</td><td>$y=x^2-6x+5$</td><td>$a$ y la ordenada $c$</td></tr>
+<tr><td><b>Canónica</b></td><td>$y=a(x-x_v)^2+y_v$</td><td>$y=(x-3)^2-4$</td><td>El vértice $(3;\,-4)$</td></tr>
+<tr><td><b>Factorizada</b></td><td>$y=a(x-x_1)(x-x_2)$</td><td>$y=(x-1)(x-5)$</td><td>Las raíces 1 y 5</td></tr>
+</tbody></table>
+<div class="box red"><b>¡Ojo con los signos dentro del paréntesis!</b>
+La fórmula tiene un <b>menos</b>: $(x-x_v)$, $(x-x_1)$. Entonces:<br>
+$(x-3)$ → el número es $3$. $\quad(x+3)$ es lo mismo que $(x-(-3))$ → el número es $-3$.<br>
+Ejemplos: $y=(x+1)^2-8$ tiene vértice $(-1;\,-8)$. $y=(x-2)(x+5)$ tiene raíces $2$ y $-5$.</div>
+
+<h3>¿Por qué la canónica muestra el vértice?</h3>
+<p class="why">Tomemos $y=(x-3)^2-4$. Algo al cuadrado nunca es negativo, así que $(x-3)^2$ vale 0 o más. Lo más chico que puede valer es 0, y eso pasa cuando $x=3$. En ese momento $y=0-4=-4$. Para cualquier otro $x$, $(x-3)^2$ es positivo e $y$ es mayor que $-4$. Por lo tanto, el punto más bajo es $(3;\,-4)$: el vértice.</p>
+
+<h3>¿Por qué la factorizada muestra las raíces?</h3>
+<p class="why">Tomemos $y=(x-1)(x-5)$. Si pongo $x=1$: $(1-1)(1-5)=0\cdot(-4)=0$. Si pongo $x=5$: $(5-1)(5-5)=4\cdot0=0$. Cualquier número multiplicado por 0 da 0, así que esos $x$ hacen $y=0$: son las raíces.</p>
+
+<h3>Cómo pasar de una forma a otra</h3>
+
+<p><b>1) De polinómica a canónica</b> (necesitás el vértice)</p>
+<ol>
+<li>Calculás el vértice con $x_v=\frac{-b}{2a}$ y reemplazando para sacar $y_v$.</li>
+<li>Escribís $y=a(x-x_v)^2+y_v$, con el <b>mismo $a$</b> de la polinómica.</li>
+</ol>
+<p class="note">Ejemplo: $y=x^2-6x+5$ → $V=(3;\,-4)$, $a=1$ → $y=1\cdot(x-3)^2+(-4)=(x-3)^2-4$.</p>
+
+<p><b>2) De polinómica a factorizada</b> (necesitás las raíces)</p>
+<ol>
+<li>Calculás las raíces con la resolvente.</li>
+<li>Escribís $y=a(x-x_1)(x-x_2)$, con el <b>mismo $a$</b>.</li>
+</ol>
+<p class="note">Ejemplo: raíces 1 y 5, $a=1$ → $y=(x-1)(x-5)$. Si $\Delta&lt;0$ no hay raíces, y entonces <b>no existe</b> la forma factorizada.</p>
+<p class="why"><b>¿Por qué hay que poner la $a$ adelante?</b> Si en $y=2x^2+4x-6$ (raíces $1$ y $-3$) escribís solo $(x-1)(x+3)$, al multiplicar te da $x^2+2x-3$: la mitad de la original. Tiene las mismas raíces, pero es otra parábola (más abierta). Con el 2 adelante, $2(x-1)(x+3)=2x^2+4x-6$. Ahora sí es la misma.</p>
+
+<p><b>3) De canónica o factorizada a polinómica</b>: hacés las cuentas</p>
+<p>Aplicás la <b>propiedad distributiva</b>: cada término del primer paréntesis multiplica a cada término del segundo.</p>
+<p class="note">Factorizada: $(x-1)(x-5)=x\cdot x+x\cdot(-5)+(-1)\cdot x+(-1)\cdot(-5)=x^2-5x-x+5=x^2-6x+5$.</p>
+<p class="note">Canónica: un cuadrado es un paréntesis multiplicado por sí mismo. $(x-3)^2=(x-3)(x-3)=x^2-3x-3x+9=x^2-6x+9$. Después sumo lo que falta: $x^2-6x+9-4=x^2-6x+5$.</p>
+<p>Llegamos a la misma polinómica desde las dos formas: eso confirma que las tres son la misma función.</p>
+
+<p><b>4) De factorizada a vértice</b> (atajo)</p>
+<p class="why">Por la simetría, el vértice está justo en el medio de las dos raíces. El medio de dos números es su promedio: $x_v=\dfrac{x_1+x_2}{2}$. Después sacás $y_v$ reemplazando.<br>
+Ejemplo: raíces 1 y 5 → $x_v=\frac{1+5}{2}=3$ → $y_v=(3-1)(3-5)=2\cdot(-2)=-4$.</p>
+
+<h3>Cómo graficar una cuadrática (resumen)</h3>
+<ol>
+<li>Mirás $a$: ¿abre para arriba o para abajo?</li>
+<li>Calculás y marcás el vértice.</li>
+<li>Calculás y marcás las raíces (si hay).</li>
+<li>Marcás la ordenada al origen $(0;\,c)$ y su “espejo” del otro lado del eje de simetría. Como el eje está en $x_v$, el espejo de $x=0$ está en $x=2\cdot x_v$. Ejemplo: eje en 3, el espejo de $(0;\,5)$ es $(6;\,5)$.</li>
+<li>Unís todo con una curva suave en forma de U (o de U dada vuelta).</li>
+</ol>
+
+<div class="lab"><b>Laboratorio: movés los números y ves la parábola</b>
+<p class="note">Movés el vértice y el $a$, y abajo se calculan las tres formas. Probá dejar el vértice arriba del eje con $a&gt;0$: desaparecen las raíces.</p>
+<div class="ctl">
+<label>a (abre / cierra) <output id="qa_o"></output><input type="range" id="qa" min="-3" max="3" step="0.5" value="1"></label>
+<label>x del vértice <output id="qh_o"></output><input type="range" id="qh" min="-6" max="6" step="0.5" value="3"></label>
+<label>y del vértice <output id="qk_o"></output><input type="range" id="qk" min="-8" max="8" step="0.5" value="-4"></label>
+</div>
+<div class="fig"><canvas data-lab="q" aria-label="Parábola del laboratorio"></canvas></div>
+<div class="out" id="qout" aria-live="polite"></div>
+</div>
+
+<details><summary>Tu práctica resuelta: ejercicios 1 y 2 (tabla y gráficos)</summary><div>
+<div class="scroll"><table>
+<thead><tr><th>Forma factorizada</th><th>Forma polinómica</th><th>Forma canónica</th></tr></thead>
+<tbody>
+<tr><td>$y=-(x-2)(x+2)$</td><td class="key">$y=-x^2+4$</td><td class="key">$y=-x^2+4$</td></tr>
+<tr><td class="key">$y=2(x-1)(x+3)$</td><td>$y=2x^2+4x-6$</td><td class="key">$y=2(x+1)^2-8$</td></tr>
+<tr><td>$y=(x+3)^2$</td><td class="key">$y=x^2+6x+9$</td><td class="key">$y=(x+3)^2$</td></tr>
+<tr><td class="key">$y=\tfrac12\,x\,(x-8)$</td><td class="key">$y=\tfrac12x^2-4x$</td><td>$y=\tfrac12(x-4)^2-8$</td></tr>
+</tbody></table></div>
+<p class="note">En rojo, lo que había que completar. En cada fila te dan una forma y tenés que sacar las otras dos.</p>
+
+<div class="ex"><b>Fila 1: te dan la factorizada $y=-(x-2)(x+2)$</b>
+<p><b>Qué leo directo:</b> $a=-1$ (el menos de adelante), raíces $2$ y $-2$ (signos cambiados).</p>
+<p><b>Polinómica</b> (hago la cuenta):</p>
+<ol>
+<li>Primero los paréntesis: $(x-2)(x+2)=x\cdot x+x\cdot2-2\cdot x-2\cdot2=x^2+2x-2x-4=x^2-4$.</li>
+<li>Después el menos de adelante, que cambia el signo de todo: $-(x^2-4)=-x^2+4$.</li>
+</ol>
+<p><b>Canónica</b> (necesito el vértice):</p>
+<ol>
+<li>El vértice está en el medio de las raíces: $x_v=\frac{2+(-2)}{2}=\frac02=0$.</li>
+<li>Reemplazo en la polinómica: $y_v=-(0)^2+4=4$. Vértice $(0;\,4)$.</li>
+<li>Canónica: $y=-1\cdot(x-0)^2+4=-x^2+4$.</li>
+</ol>
+<p class="why"><b>¿Por qué quedó igual a la polinómica?</b> Porque el vértice tiene $x_v=0$, y $(x-0)^2$ es simplemente $x^2$. Pasa siempre que $b=0$.</p></div>
+
+<div class="ex"><b>Fila 2: te dan la polinómica $y=2x^2+4x-6$</b>
+<p><b>Qué leo directo:</b> $a=2$, $b=4$, $c=-6$.</p>
+<p><b>Canónica</b> (necesito el vértice):</p>
+<ol>
+<li>$x_v=\dfrac{-b}{2a}=\dfrac{-4}{2\cdot2}=\dfrac{-4}{4}=-1$.</li>
+<li>$y_v=2\cdot(-1)^2+4\cdot(-1)-6=2\cdot1-4-6=-8$. Vértice $(-1;\,-8)$.</li>
+<li>$y=2(x-(-1))^2+(-8)=2(x+1)^2-8$.</li>
+</ol>
+<p><b>Factorizada</b> (necesito las raíces):</p>
+<ol>
+<li>$\Delta=b^2-4ac=4^2-4\cdot2\cdot(-6)=16+48=64$. (Menos por menos: $-4\cdot2\cdot(-6)=+48$.)</li>
+<li>$\sqrt{64}=8$. $\;x=\dfrac{-4\pm8}{2\cdot2}=\dfrac{-4\pm8}{4}$.</li>
+<li>Con $+$: $\frac{-4+8}{4}=\frac44=1$. Con $-$: $\frac{-4-8}{4}=\frac{-12}{4}=-3$.</li>
+<li>$y=2(x-1)(x-(-3))=2(x-1)(x+3)$. ¡Con el 2 adelante!</li>
+</ol>
+<p class="why"><b>Verificación:</b> el medio de las raíces, $\frac{1+(-3)}{2}=-1$, coincide con el $x_v$ que calculamos. Buena señal.</p></div>
+
+<div class="ex"><b>Fila 3: te dan la factorizada $y=(x+3)^2$</b>
+<p><b>Qué leo directo:</b> es $(x+3)\cdot(x+3)$, o sea, las dos raíces son la misma: $-3$ (raíz doble). $a=1$.</p>
+<p><b>Polinómica:</b> $(x+3)(x+3)=x^2+3x+3x+9=x^2+6x+9$.</p>
+<p><b>Canónica:</b> si la raíz es una sola, el vértice está apoyado justo en el eje $x$: $V=(-3;\,0)$. Entonces $y=(x+3)^2+0=(x+3)^2$. Queda igual que la factorizada.</p>
+<p class="why"><b>Comprobación con la fórmula:</b> $x_v=\frac{-6}{2\cdot1}=-3$; $y_v=(-3)^2+6\cdot(-3)+9=9-18+9=0$. ✓</p></div>
+
+<div class="ex"><b>Fila 4: te dan la canónica $y=\tfrac12(x-4)^2-8$</b>
+<p><b>Qué leo directo:</b> $a=\frac12$, vértice $(4;\,-8)$.</p>
+<p><b>Polinómica</b> (hago la cuenta):</p>
+<ol>
+<li>$(x-4)^2=(x-4)(x-4)=x^2-4x-4x+16=x^2-8x+16$.</li>
+<li>Multiplico todo por $\frac12$: $\frac12x^2-4x+8$.</li>
+<li>Resto el 8: $\frac12x^2-4x+8-8=\frac12x^2-4x$.</li>
+</ol>
+<p><b>Factorizada:</b> como no hay $c$, saco $x$ como factor común: $\frac12x^2-4x=\frac12x\,(x-8)$.</p>
+<p class="why"><b>¿Por qué funciona el factor común?</b> Si hacés la distributiva al revés: $\frac12x\cdot x=\frac12x^2$ y $\frac12x\cdot(-8)=-4x$. ✓ Las raíces son $0$ (porque $x=0$ anula el primer factor) y $8$. Con la resolvente da lo mismo.</p></div>
+
+<h3>Ejercicio 2: los gráficos</h3>
+<div class="grid2">
+<figure><div class="fig sm"><canvas data-p="q1"></canvas></div><figcaption>$y=-x^2+4$ · $a&lt;0$, abre para abajo</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="q2"></canvas></div><figcaption>$y=2x^2+4x-6$</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="q3"></canvas></div><figcaption>$y=(x+3)^2$ · toca el eje en un solo punto</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="q4"></canvas></div><figcaption>$y=\tfrac12x^2-4x$</figcaption></figure>
+</div>
+</div></details>
+</div></section>
+<!-- ============ 2 LOGARITMICA ============ -->
+<section class="band" id="logaritmica"><div class="wrap">
+<h2>2 · Función logarítmica</h2>
+
+<h3>Antes: repaso de potencias</h3>
+<p>Una potencia es una multiplicación repetida. En $2^3$, el 2 es la <b>base</b> y el 3 es el <b>exponente</b>: $2^3=2\cdot2\cdot2=8$.</p>
+<p>¿Y si el exponente es 0 o negativo? Mirá el patrón: cada vez que el exponente baja 1, el resultado se divide por 2.</p>
+<div class="scroll"><table>
+<thead><tr><th>Potencia</th><td>$2^3$</td><td>$2^2$</td><td>$2^1$</td><td>$2^0$</td><td>$2^{-1}$</td><td>$2^{-2}$</td></tr></thead>
+<tbody><tr><th>Resultado</th><td>8</td><td>4</td><td>2</td><td class="key">1</td><td>$\frac12$</td><td>$\frac14$</td></tr></tbody></table></div>
+<p>Por eso <b>cualquier número elevado a la 0 da 1</b>, y un exponente negativo da una fracción: $2^{-1}=\frac12$, $3^{-1}=\frac13$, $3^{-2}=\frac19$.</p>
+<p>Algo muy importante: con base positiva, <b>el resultado de la potencia siempre es positivo</b>. Por más que pruebes exponentes, $2^{\text{algo}}$ nunca da 0 ni un número negativo (se acerca a 0 con exponentes muy negativos, pero nunca llega).</p>
+
+<h3>¿Qué es un logaritmo?</h3>
+<p>Así como la resta deshace la suma y la raíz deshace la potencia, el logaritmo responde a una pregunta muy concreta: <b>“¿a qué exponente tengo que elevar la base para obtener este número?”</b></p>
+<p style="text-align:center">$\log_b a = x \quad\text{significa}\quad b^x = a$</p>
+<p>Se lee “logaritmo en base $b$ de $a$”. La $b$ (chiquita, abajo) es la <b>base</b>; la $a$ es el <b>argumento</b>; el resultado $x$ es un <b>exponente</b>.</p>
+<table class="stack">
+<thead><tr><th>Logaritmo</th><th>Pregunta</th><th>Respuesta</th><th>Comprobación</th></tr></thead>
+<tbody>
+<tr><td>$\log_2 8$</td><td>¿2 a la qué da 8?</td><td>$3$</td><td>$2^3=8$ ✓</td></tr>
+<tr><td>$\log_3 9$</td><td>¿3 a la qué da 9?</td><td>$2$</td><td>$3^2=9$ ✓</td></tr>
+<tr><td>$\log_{10} 1000$</td><td>¿10 a la qué da 1000?</td><td>$3$</td><td>$10^3=1000$ ✓</td></tr>
+<tr><td>$\log_5 1$</td><td>¿5 a la qué da 1?</td><td>$0$</td><td>$5^0=1$ ✓</td></tr>
+<tr><td>$\log_2 \tfrac12$</td><td>¿2 a la qué da ½?</td><td>$-1$</td><td>$2^{-1}=\frac12$ ✓</td></tr>
+<tr><td>$\log_{1/2} 4$</td><td>¿½ a la qué da 4?</td><td>$-2$</td><td>$(\frac12)^{-2}=2^2=4$ ✓</td></tr>
+</tbody></table>
+
+<h3>Las reglas que salen de la definición</h3>
+<ol>
+<li><b>El argumento tiene que ser positivo.</b> $\log_2 0$ y $\log_2(-4)$ <b>no existen</b>.
+<p class="why"><b>¿Por qué?</b> $\log_2(-4)$ pregunta “¿2 a la qué da −4?”. Vimos que $2^{\text{algo}}$ siempre es positivo, así que no hay ningún exponente que sirva. Lo mismo con 0.</p></li>
+<li><b>$\log_b 1=0$</b>, para cualquier base.
+<p class="why"><b>¿Por qué?</b> Porque $b^0=1$ siempre. Esta regla es la que usamos para encontrar la <b>raíz</b>.</p></li>
+<li><b>$\log_b b=1$</b>. <span class="note">Porque $b^1=b$.</span></li>
+<li>La base tiene que ser positiva y distinta de 1. <span class="note">Con base 1 no sirve: $1^{\text{algo}}$ siempre da 1.</span></li>
+</ol>
+<div class="box"><b>Con la calculadora</b>
+La tecla <b>log</b> es el logaritmo en base 10. Para otra base se usa la fórmula de <b>cambio de base</b>:
+$$\log_b a=\frac{\log a}{\log b}$$
+Ejemplo: $\log_3 2=\dfrac{\log 2}{\log 3}=\dfrac{0{,}301}{0{,}477}\approx0{,}63$. Comprobación: $3^{0{,}63}\approx2$ ✓. Tiene sentido que dé entre 0 y 1, porque $3^0=1$ y $3^1=3$, y el 2 está en el medio.</div>
+
+<h3>La función $f(x)=\log_2 x$, punto por punto</h3>
+<p>Para graficarla, elijo valores de $x$ cuyo logaritmo conozco sin calculadora: las potencias de 2.</p>
+<div class="scroll"><table>
+<thead><tr><th>$x$</th><td>$\frac14$</td><td>$\frac12$</td><td>1</td><td>2</td><td>4</td><td>8</td></tr></thead>
+<tbody><tr><th>$\log_2 x$</th><td>−2</td><td>−1</td><td class="key">0</td><td>1</td><td>2</td><td>3</td></tr></tbody></table></div>
+<ul>
+<li><b>Dominio $x&gt;0$:</b> no hay puntos con $x\le0$ (el argumento tiene que ser positivo). El gráfico vive solo a la derecha del eje $y$.</li>
+<li><b>Asíntota vertical $x=0$:</b> si $x$ se acerca a 0 ($\frac14,\frac18,\frac1{16}\dots$), $y$ vale $-2,-3,-4\dots$: baja sin parar, pegándose al eje $y$, pero nunca lo toca (en $x=0$ no existe).</li>
+<li><b>Raíz en $x=1$:</b> porque $\log_2 1=0$.</li>
+<li><b>Imagen $\mathbb{R}$:</b> abajo baja para siempre (cerca de la asíntota) y arriba sube para siempre (lento, pero sube: $\log_2 1024=10$). Llega a cualquier altura.</li>
+<li><b>Creciente:</b> cuanto más grande es $x$, más grande es $y$. Pasa siempre que la base es mayor que 1.</li>
+</ul>
+<p>Con base <b>menor que 1</b>, por ejemplo $\log_{1/2}x$, pasa lo contrario: $\log_{1/2}2=-1$ (porque $(\frac12)^{-1}=2$), $\log_{1/2}4=-2$, $\log_{1/2}\frac12=1$. Es <b>decreciente</b>: es el mismo dibujo dado vuelta.</p>
+<div class="fig"><canvas data-p="lb2" aria-label="log en base 2 (azul, creciente) y log en base 1/2 (verde, decreciente)"></canvas></div>
+<p class="note">Azul: $\log_2 x$ (creciente). Verde: $\log_{1/2}x$ (decreciente). Las dos pasan por $(1;\,0)$ y tienen asíntota en $x=0$.</p>
+
+<h3>¿Qué pasa con $\log_2(x+3)$? El corrimiento</h3>
+<p>Ahora el argumento es $x+3$. La función da 0 cuando el argumento es 1, o sea cuando $x+3=1$, es decir $x=-2$. Todo lo que $\log_2 x$ hacía en un $x$, ahora pasa <b>3 lugares antes</b>, porque a $x$ le falta 3 para que el argumento valga lo mismo.</p>
+<table class="stack">
+<thead><tr><th>Quiero que el argumento valga</th><th>En $\log_2 x$ pasa en</th><th>En $\log_2(x+3)$ pasa en</th></tr></thead>
+<tbody>
+<tr><td>0 (asíntota)</td><td>$x=0$</td><td>$x=-3$</td></tr>
+<tr><td>1 (raíz)</td><td>$x=1$</td><td>$x=-2$</td></tr>
+<tr><td>2 (da $y=1$)</td><td>$x=2$</td><td>$x=-1$</td></tr>
+</tbody></table>
+<p>Resultado: el gráfico se corrió <b>3 lugares a la izquierda</b>. Con $x-1$ se corre 1 a la <b>derecha</b>. Parece al revés, pero es lógico: con $+3$, $x$ necesita ser 3 más chico para lograr el mismo argumento.</p>
+<div class="fig"><canvas data-p="lsh" aria-label="log2(x) en gris y log2(x+3) en azul, corrido 3 a la izquierda"></canvas></div>
+
+<h3>La receta, con el porqué de cada paso</h3>
+<div class="box"><b>Para $f(x)=\log_b(\text{argumento})$</b>
+<ol>
+<li><b>Dominio:</b> planteás <b>argumento $&gt;0$</b> y despejás $x$. <span class="note">Porque el logaritmo solo existe para argumentos positivos.</span></li>
+<li><b>Asíntota vertical:</b> planteás <b>argumento $=0$</b> y despejás $x$. <span class="note">Es el borde del dominio: ahí el argumento se acerca a 0 y el logaritmo se va a $-\infty$ (o a $+\infty$ si la base es menor que 1).</span></li>
+<li><b>Raíz:</b> planteás <b>argumento $=1$</b> y despejás $x$. <span class="note">La raíz es donde $f(x)=0$, y un logaritmo da 0 solo cuando el argumento es 1.</span></li>
+<li><b>Ordenada al origen:</b> calculás $f(0)$, <b>solo si el 0 está en el dominio</b>. <span class="note">Si 0 no está en el dominio, el gráfico no llega al eje $y$: no tiene ordenada.</span></li>
+<li><b>Tabla para graficar:</b> hacés que el argumento valga $\frac1b,\ 1,\ b,\ b^2$ y despejás $x$ en cada caso. <span class="note">Así los $y$ dan $-1,\ 0,\ 1,\ 2$ y no necesitás calculadora.</span></li>
+<li><b>Imagen:</b> siempre $\mathbb{R}$.</li>
+</ol></div>
+<div class="box red"><b>Despejar en una desigualdad (inecuación)</b>
+Se despeja igual que una ecuación, con una sola regla extra: <b>si multiplicás o dividís por un número negativo, el símbolo se da vuelta</b> ($&gt;$ pasa a $&lt;$).<br>
+Ejemplo: $-x&gt;1$. Multiplico por $-1$: $x&lt;-1$.<br>
+<b>¿Por qué?</b> Probá con números: $3&gt;2$, pero multiplicando por $-1$ queda $-3$ y $-2$, y $-3&lt;-2$. Multiplicar por negativo invierte el orden.</div>
+
+<div class="ex"><b>Ejemplo resuelto: $f(x)=\log_2(x+4)$</b>
+<ol>
+<li><b>Dominio:</b> $x+4&gt;0$. Paso el 4 restando: $x&gt;-4$. Dom $=(-4;\,+\infty)$.<br><span class="note">Comprobación: con $x=0$, argumento $=4$, positivo ✓. Con $x=-5$, argumento $=-1$, no sirve ✓.</span></li>
+<li><b>Asíntota vertical:</b> $x+4=0 \Rightarrow x=-4$.</li>
+<li><b>Raíz:</b> $x+4=1 \Rightarrow x=1-4=-3$. Punto $(-3;\,0)$.</li>
+<li><b>Ordenada:</b> ¿0 está en el dominio? Sí, porque $0&gt;-4$. $f(0)=\log_2(0+4)=\log_2 4=2$ (porque $2^2=4$). Punto $(0;\,2)$.</li>
+<li><b>Tabla</b> (argumento $=\frac12, 1, 2, 4, 8$):
+<div class="scroll"><table>
+<thead><tr><th>Quiero argumento</th><td>$\frac12$</td><td>1</td><td>2</td><td>4</td><td>8</td></tr></thead>
+<tbody><tr><th>$x+4=\dots \Rightarrow x$</th><td>$\frac12-4=-3{,}5$</td><td>$-3$</td><td>$-2$</td><td>$0$</td><td>$4$</td></tr>
+<tr><th>$y=\log_2(\text{arg})$</th><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr></tbody></table></div></li>
+<li><b>Imagen:</b> $\mathbb{R}$.</li>
+</ol>
+<div class="fig"><canvas data-p="le" aria-label="Gráfico de log en base 2 de x más 4"></canvas></div>
+</div>
+
+<div class="lab"><b>Laboratorio: cambiá la base y el corrimiento</b>
+<div class="ctl">
+<label>Base b<select id="lb"><option value="2">2</option><option value="3">3</option><option value="10">10</option><option value="0.5">½</option></select></label>
+<label>c en (x + c) <output id="lc_o"></output><input type="range" id="lc" min="-5" max="5" step="1" value="2"></label>
+</div>
+<div class="fig"><canvas data-lab="l" aria-label="Logaritmo del laboratorio"></canvas></div>
+<div class="out" id="lout" aria-live="polite"></div>
+</div>
+
+<details><summary>Tu práctica resuelta: ejercicio 3, paso a paso</summary><div>
+<table class="stack">
+<thead><tr><th>Función</th><th>Dominio</th><th>Asíntota vertical</th><th>Raíz</th><th>Ordenada al origen</th></tr></thead>
+<tbody>
+<tr><td>a. $\log_3(x+2)$</td><td>$(-2;\,+\infty)$</td><td>$x=-2$</td><td>$x=-1$</td><td>$\approx0{,}63$</td></tr>
+<tr><td>b. $\log_2(x-1)$</td><td>$(1;\,+\infty)$</td><td>$x=1$</td><td>$x=2$</td><td>No tiene</td></tr>
+<tr><td>c. $\log_{1/2}(x+3)$</td><td>$(-3;\,+\infty)$</td><td>$x=-3$</td><td>$x=-2$</td><td>$\approx-1{,}58$</td></tr>
+<tr><td>d. $\log_2(-x-1)$</td><td>$(-\infty;\,-1)$</td><td>$x=-1$</td><td>$x=-2$</td><td>No tiene</td></tr>
+</tbody></table>
+<p class="note">En todas, la imagen es $\mathbb{R}$.</p>
+
+<div class="ex"><b>a. $f(x)=\log_3(x+2)$</b>
+<ol>
+<li><b>Dominio:</b> $x+2&gt;0 \Rightarrow x&gt;-2$.</li>
+<li><b>AV:</b> $x+2=0 \Rightarrow x=-2$.</li>
+<li><b>Raíz:</b> $x+2=1 \Rightarrow x=-1$.</li>
+<li><b>Ordenada:</b> 0 está en el dominio ($0&gt;-2$). $f(0)=\log_3 2$. No es exacto (no hay potencia de 3 que dé 2), uso la calculadora: $\frac{\log2}{\log3}\approx0{,}63$.</li>
+<li><b>Tabla:</b> argumento $\frac13 \to x=\frac13-2\approx-1{,}67,\ y=-1$ · argumento $1 \to x=-1,\ y=0$ · argumento $3 \to x=1,\ y=1$ · argumento $9 \to x=7,\ y=2$.</li>
+<li>Base 3 mayor que 1 → creciente.</li>
+</ol></div>
+
+<div class="ex"><b>b. $f(x)=\log_2(x-1)$</b>
+<ol>
+<li><b>Dominio:</b> $x-1&gt;0 \Rightarrow x&gt;1$.</li>
+<li><b>AV:</b> $x-1=0 \Rightarrow x=1$.</li>
+<li><b>Raíz:</b> $x-1=1 \Rightarrow x=2$.</li>
+<li><b>Ordenada:</b> ¿0 está en el dominio? $0&gt;1$ es falso → <b>no tiene</b>. <span class="note">Si igual intentás: $f(0)=\log_2(-1)$, que no existe.</span></li>
+<li><b>Tabla:</b> argumento $\frac12 \to x=1{,}5,\ y=-1$ · argumento $1 \to x=2,\ y=0$ · argumento $2 \to x=3,\ y=1$ · argumento $4 \to x=5,\ y=2$.</li>
+</ol></div>
+
+<div class="ex"><b>c. $f(x)=\log_{1/2}(x+3)$</b>
+<ol>
+<li><b>Dominio:</b> $x+3&gt;0 \Rightarrow x&gt;-3$.</li>
+<li><b>AV:</b> $x=-3$.</li>
+<li><b>Raíz:</b> $x+3=1 \Rightarrow x=-2$.</li>
+<li><b>Ordenada:</b> $f(0)=\log_{1/2}3=\frac{\log3}{\log0{,}5}\approx-1{,}58$. <span class="note">Es negativo porque para que $\frac12$ elevado a algo dé 3 (un número más grande), el exponente tiene que ser negativo.</span></li>
+<li><b>Tabla</b> (con base ½ uso argumentos $2, 1, \frac12, 4$): argumento $\frac12 \to x=-2{,}5,\ y=1$ · argumento $1 \to x=-2,\ y=0$ · argumento $2 \to x=-1,\ y=-1$ · argumento $4 \to x=1,\ y=-2$.</li>
+<li>Base ½ menor que 1 → <b>decreciente</b>: mientras $x$ avanza, $y$ baja.</li>
+</ol></div>
+
+<div class="ex"><b>d. $f(x)=\log_2(-x-1)$ (la de la trampa)</b>
+<ol>
+<li><b>Dominio:</b> $-x-1&gt;0$. Paso el 1 sumando: $-x&gt;1$. Multiplico por $-1$ <b>y doy vuelta el símbolo</b>: $x&lt;-1$. Dom $=(-\infty;\,-1)$.<br><span class="note">Comprobación: $x=-3$ da argumento $-(-3)-1=2$, positivo ✓. $x=0$ da $-1$, no sirve ✓.</span></li>
+<li><b>AV:</b> $-x-1=0 \Rightarrow -x=1 \Rightarrow x=-1$.</li>
+<li><b>Raíz:</b> $-x-1=1 \Rightarrow -x=2 \Rightarrow x=-2$.</li>
+<li><b>Ordenada:</b> 0 no cumple $x&lt;-1$ → <b>no tiene</b>.</li>
+<li><b>Tabla:</b> argumento $\frac12$: $-x-1=\frac12 \Rightarrow x=-1{,}5,\ y=-1$ · argumento $1 \to x=-2,\ y=0$ · argumento $2 \to x=-3,\ y=1$ · argumento $4 \to x=-5,\ y=2$.</li>
+<li>Fijate que ahora el gráfico vive a la <b>izquierda</b> de la asíntota, y sube hacia la izquierda: cuanto más negativo es $x$, más grande es el argumento $-x-1$.</li>
+</ol></div>
+
+<div class="grid2">
+<figure><div class="fig sm"><canvas data-p="l1"></canvas></div><figcaption>a. $\log_3(x+2)$</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="l2"></canvas></div><figcaption>b. $\log_2(x-1)$</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="l3"></canvas></div><figcaption>c. $\log_{1/2}(x+3)$ · decreciente</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="l4"></canvas></div><figcaption>d. $\log_2(-x-1)$ · a la izquierda</figcaption></figure>
+</div>
+</div></details>
+</div></section>
+
+<!-- ============ 3 RACIONAL ============ -->
+<section class="band" id="racional" style="background:var(--paper)"><div class="wrap">
+<h2>3 · Función racional</h2>
+
+<h3>Antes: dos ideas básicas</h3>
+<p><b>1. No se puede dividir por cero.</b></p>
+<p class="why"><b>¿Por qué?</b> Dividir es buscar qué número multiplicado da el de arriba: $\frac62=3$ porque $3\cdot2=6$. Para $\frac60$ tendríamos que encontrar un número que multiplicado por 0 dé 6. Pero todo número por 0 da 0, así que no hay ninguno. $\frac60$ no existe.</p>
+<p><b>2. Una fracción vale 0 solo si el numerador (el de arriba) es 0.</b> $\frac05=0$, pero $\frac{5}{\text{lo que sea}}$ nunca da 0.</p>
+<p><b>Polinomio y grado.</b> Un polinomio es una expresión con potencias de $x$, como $2x+8$ o $5x^2-13x-6$. Su <b>grado</b> es el exponente más grande de la $x$: $2x+8$ tiene grado 1, $5x^2-13x-6$ tiene grado 2, y un número solo, como $3$, tiene grado 0.</p>
+
+<h3>¿Qué es una función racional?</h3>
+<p>Es una fracción con polinomios arriba y abajo, donde abajo hay $x$:</p>
+<p style="text-align:center">$f(x)=\dfrac{\text{polinomio de arriba (numerador)}}{\text{polinomio de abajo (denominador)}}$</p>
+<p>Ejemplos: $\dfrac{3}{2x+8}$, $\ \dfrac{5x+15}{x+4}$, $\ \dfrac{1}{x}$.</p>
+
+<h3>La más simple: $f(x)=\dfrac1x$, punto por punto</h3>
+<div class="scroll"><table>
+<thead><tr><th>$x$</th><td>−4</td><td>−2</td><td>−1</td><td>$-\frac12$</td><td>0</td><td>$\frac12$</td><td>1</td><td>2</td><td>4</td></tr></thead>
+<tbody><tr><th>$\frac1x$</th><td>−0,25</td><td>−0,5</td><td>−1</td><td>−2</td><td class="key">no existe</td><td>2</td><td>1</td><td>0,5</td><td>0,25</td></tr></tbody></table></div>
+<ul>
+<li><b>En $x=0$ no existe</b> (sería $\frac10$). Ese número queda fuera del dominio.</li>
+<li><b>Cerca de 0 los valores se disparan:</b> $\frac1{0{,}1}=10$, $\frac1{0{,}01}=100$, $\frac1{0{,}001}=1000$. Del lado negativo, $-10$, $-100$... El gráfico se pega a la recta $x=0$ sin tocarla: eso es una <b>asíntota vertical</b>.</li>
+<li><b>Lejos, los valores se achican:</b> $\frac1{100}=0{,}01$, $\frac1{1000}=0{,}001$. Se acercan a 0 pero nunca llegan (el numerador es 1, nunca 0). El gráfico se pega a la recta $y=0$: eso es una <b>asíntota horizontal</b>.</li>
+</ul>
+<p>El gráfico tiene <b>dos ramas separadas</b> y se llama <b>hipérbola</b>.</p>
+<div class="fig"><canvas data-p="rb" aria-label="Hipérbola 1/x con asíntotas en x = 0 e y = 0"></canvas></div>
+
+<h3>La receta, con el porqué de cada paso</h3>
+<div class="box"><b>Para $f(x)=\dfrac{\text{arriba}}{\text{abajo}}$</b>
+<ol>
+<li><b>Dominio:</b> igualás el <b>denominador a 0</b> y despejás. Esos $x$ se sacan: Dom $=\mathbb{R}-\{\dots\}$. <span class="note">Porque ahí se dividiría por 0.</span></li>
+<li><b>Asíntota vertical:</b> en esos mismos $x$, <b>siempre que el numerador no sea también 0 ahí</b>. <span class="note">Cerca de ese $x$, abajo queda un número chiquitísimo y la fracción se dispara (como $\frac1x$ cerca de 0). Si arriba también da 0, no hay asíntota: hay un hueco (lo vemos más abajo).</span></li>
+<li><b>Asíntota horizontal:</b> comparás los grados de arriba y de abajo:
+<ul><li>Arriba tiene <b>menor</b> grado → AH en $y=0$.</li>
+<li>Grados <b>iguales</b> → AH en $y=\dfrac{\text{número que acompaña la } x \text{ de mayor grado arriba}}{\text{número que acompaña la } x \text{ de mayor grado abajo}}$.</li></ul></li>
+<li><b>Raíz:</b> igualás el <b>numerador a 0</b>. <span class="note">Una fracción vale 0 solo si arriba es 0. Verificá que ese $x$ esté en el dominio.</span></li>
+<li><b>Ordenada al origen:</b> calculás $f(0)$, reemplazando $x$ por 0. <span class="note">Si 0 está fuera del dominio, no tiene.</span></li>
+<li><b>Imagen:</b> $\mathbb{R}$ menos el valor de la AH (y menos la altura del hueco, si hay). <span class="note">La función se acerca a la AH pero nunca la alcanza.</span></li>
+</ol></div>
+
+<h3>¿Por qué la asíntota horizontal es ese cociente?</h3>
+<p>Tomemos $f(x)=\dfrac{2x-4}{x+1}$ y probemos con $x$ cada vez más grandes:</p>
+<div class="scroll"><table>
+<thead><tr><th>$x$</th><td>10</td><td>100</td><td>1000</td></tr></thead>
+<tbody><tr><th>$f(x)$</th><td>$\frac{16}{11}\approx1{,}45$</td><td>$\frac{196}{101}\approx1{,}94$</td><td>$\frac{1996}{1001}\approx1{,}994$</td></tr></tbody></table></div>
+<p class="why">Se acerca a <b>2</b>. ¿Por qué? Cuando $x$ es enorme, el $-4$ y el $+1$ casi no cambian nada: $2\cdot1000-4\approx2\cdot1000$ y $1000+1\approx1000$. Queda $\frac{2x}{x}=2$. Por eso solo importan los números que acompañan a la $x$ más grande: $\frac21=2$.<br>
+Si arriba hay menos grado, por ejemplo $\frac{3}{2x+8}$ con $x=1000$: $\frac{3}{2008}\approx0{,}0015$. Abajo crece y arriba no, así que la fracción se va a 0. Por eso la AH es $y=0$.</p>
+
+<h3>¿Por qué la imagen no incluye el valor de la AH?</h3>
+<p class="why">Pregunto: ¿alguna vez $\frac{2x-4}{x+1}=2$? Multiplico en cruz: $2x-4=2(x+1)=2x+2$. Resto $2x$ de los dos lados: $-4=2$. ¡Eso es falso! No hay ningún $x$ que lo cumpla, así que la función <b>nunca vale 2</b>. Imagen $=\mathbb{R}-\{2\}$.</p>
+
+<div class="ex"><b>Ejemplo resuelto: $f(x)=\dfrac{2x-4}{x+1}$</b>
+<ol>
+<li><b>Dominio:</b> denominador $=0$: $x+1=0 \Rightarrow x=-1$. Dom $=\mathbb{R}-\{-1\}$.</li>
+<li><b>AV:</b> ¿el numerador da 0 en $x=-1$? $2\cdot(-1)-4=-6$, no. Entonces hay asíntota en $x=-1$.<br><span class="note">Para ver que se dispara: $f(-0{,}9)=\frac{-5{,}8}{0{,}1}=-58$; $f(-1{,}1)=\frac{-6{,}2}{-0{,}1}=62$.</span></li>
+<li><b>AH:</b> arriba grado 1, abajo grado 1 → iguales → $y=\frac21=2$.</li>
+<li><b>Raíz:</b> numerador $=0$: $2x-4=0 \Rightarrow 2x=4 \Rightarrow x=2$. ¿Está en el dominio? Sí ✓.</li>
+<li><b>Ordenada:</b> $f(0)=\frac{2\cdot0-4}{0+1}=\frac{-4}{1}=-4$.</li>
+<li><b>Imagen:</b> $\mathbb{R}-\{2\}$.</li>
+<li><b>Para graficar:</b> dibujo las asíntotas punteadas, marco raíz y ordenada (esa rama queda a la derecha de la AV). Para la otra rama calculo puntos a la izquierda de $-1$: $f(-2)=\frac{-8}{-1}=8$, $f(-3)=\frac{-10}{-2}=5$. Cada rama se va pegando a las dos asíntotas.</li>
+</ol>
+<div class="fig"><canvas data-p="re" aria-label="Hipérbola (2x−4)/(x+1)"></canvas></div>
+</div>
+
+<h3>El caso especial: el hueco</h3>
+<p>¿Qué pasa si arriba y abajo se anulan en el mismo $x$? Ejemplo: $f(x)=\dfrac{x^2-1}{x-1}$. En $x=1$ da $\frac{0}{0}$.</p>
+<ol>
+<li>Factorizo arriba: $x^2-1=(x-1)(x+1)$ (sus raíces son 1 y −1).</li>
+<li>Queda $\dfrac{(x-1)(x+1)}{x-1}$. Para $x\neq1$ puedo simplificar $(x-1)$ arriba y abajo: queda $x+1$.</li>
+<li>Pero <b>el 1 sigue fuera del dominio</b>: en la función original no se puede poner $x=1$. Solo se puede simplificar un factor que no valga 0.</li>
+</ol>
+<p class="why">El gráfico es la recta $y=x+1$ con un <b>agujerito</b> en $x=1$, a la altura $1+1=2$. No hay asíntota: cerca de $x=1$ la función vale casi 2, no se dispara.</p>
+<div class="fig" style="min-height:260px"><canvas data-p="rh" aria-label="Recta y = x + 1 con un hueco en (1; 2)"></canvas></div>
+
+<div class="lab"><b>Laboratorio: $f(x)=\dfrac{ax+b}{cx+d}$</b>
+<div class="ctl">
+<label>a <output id="ra_o"></output><input type="range" id="ra" min="-6" max="6" step="1" value="2"></label>
+<label>b <output id="rb_o"></output><input type="range" id="rb" min="-6" max="6" step="1" value="-4"></label>
+<label>c (no puede ser 0) <output id="rc_o"></output><input type="range" id="rc" min="-6" max="6" step="1" value="1"></label>
+<label>d <output id="rd_o"></output><input type="range" id="rd" min="-6" max="6" step="1" value="1"></label>
+</div>
+<div class="fig"><canvas data-lab="r" aria-label="Función racional del laboratorio"></canvas></div>
+<div class="out" id="rout" aria-live="polite"></div>
+</div>
+
+<details><summary>Tu práctica resuelta: ejercicio 4, paso a paso</summary><div>
+<table class="stack">
+<thead><tr><th>Función</th><th>Dominio</th><th>Imagen</th><th>AV</th><th>AH</th><th>Raíz</th><th>Ordenada</th></tr></thead>
+<tbody>
+<tr><td>1) $\frac{3}{2x+8}$</td><td>$\mathbb{R}-\{-4\}$</td><td>$\mathbb{R}-\{0\}$</td><td>$x=-4$</td><td>$y=0$</td><td>No tiene</td><td>$\frac38=0{,}375$</td></tr>
+<tr><td>2) $\frac{5x+15}{x+4}$</td><td>$\mathbb{R}-\{-4\}$</td><td>$\mathbb{R}-\{5\}$</td><td>$x=-4$</td><td>$y=5$</td><td>$x=-3$</td><td>$\frac{15}{4}=3{,}75$</td></tr>
+<tr><td>3) $\frac{5x^2-13x-6}{4x^2-14x+6}$</td><td>$\mathbb{R}-\{\tfrac12;\,3\}$</td><td>$\mathbb{R}-\{\tfrac54;\,\tfrac{17}{10}\}$</td><td>$x=\tfrac12$</td><td>$y=\tfrac54$</td><td>$x=-\tfrac25$</td><td>$-1$</td></tr>
+</tbody></table>
+
+<div class="ex"><b>1) $f(x)=\dfrac{3}{2x+8}$</b>
+<ol>
+<li><b>Dominio:</b> $2x+8=0 \Rightarrow 2x=-8 \Rightarrow x=-4$. Dom $=\mathbb{R}-\{-4\}$.</li>
+<li><b>AV:</b> arriba vale 3 (nunca 0), así que en $x=-4$ hay asíntota.</li>
+<li><b>AH:</b> arriba es un número solo (grado 0), abajo grado 1. Arriba tiene menor grado → $y=0$.</li>
+<li><b>Raíz:</b> tendría que ser $3=0$, imposible → <b>no tiene</b>.</li>
+<li><b>Ordenada:</b> $f(0)=\frac{3}{0+8}=\frac38=0{,}375$.</li>
+<li><b>Imagen:</b> $\mathbb{R}-\{0\}$ (la AH). Coincide con que no tiene raíz: nunca vale 0.</li>
+<li><b>Puntos extra:</b> $f(-3)=\frac{3}{2}=1{,}5$; $f(-5)=\frac{3}{-2}=-1{,}5$.</li>
+</ol></div>
+
+<div class="ex"><b>2) $f(x)=\dfrac{5x+15}{x+4}$</b>
+<ol>
+<li><b>Dominio:</b> $x+4=0 \Rightarrow x=-4$. Dom $=\mathbb{R}-\{-4\}$.</li>
+<li><b>AV:</b> numerador en $-4$: $5\cdot(-4)+15=-5\neq0$ → asíntota en $x=-4$.</li>
+<li><b>AH:</b> grados iguales (1 y 1). Arriba acompaña un 5, abajo un 1 (la $x$ sola es $1x$) → $y=\frac51=5$.</li>
+<li><b>Raíz:</b> $5x+15=0 \Rightarrow 5x=-15 \Rightarrow x=-3$.</li>
+<li><b>Ordenada:</b> $f(0)=\frac{15}{4}=3{,}75$.</li>
+<li><b>Imagen:</b> $\mathbb{R}-\{5\}$. <span class="note">Comprobación: $\frac{5x+15}{x+4}=5 \Rightarrow 5x+15=5x+20 \Rightarrow 15=20$, falso. Nunca vale 5 ✓.</span></li>
+<li><b>Puntos extra:</b> $f(-5)=\frac{-10}{-1}=10$; $f(-6)=\frac{-15}{-2}=7{,}5$.</li>
+</ol></div>
+
+<div class="ex"><b>3) $f(x)=\dfrac{5x^2-13x-6}{4x^2-14x+6}$ (la difícil)</b>
+<p>Como arriba y abajo son cuadráticas, conviene <b>factorizar las dos</b> con la resolvente (como en la sección de cuadrática: $ax^2+bx+c=a(x-x_1)(x-x_2)$).</p>
+<ol>
+<li><b>Abajo:</b> $4x^2-14x+6=0$. $\Delta=(-14)^2-4\cdot4\cdot6=196-96=100$, $\sqrt{100}=10$. $x=\frac{14\pm10}{8}$ → $x=\frac{24}{8}=3$ y $x=\frac{4}{8}=\frac12$.<br>Entonces <b>Dom $=\mathbb{R}-\{\frac12;\,3\}$</b>, y abajo queda $4(x-3)(x-\frac12)=2(x-3)(2x-1)$.<br><span class="note">(Pasé el 4 como $2\cdot2$ y metí un 2 adentro: $2\cdot(x-\frac12)=2x-1$.)</span></li>
+<li><b>Arriba:</b> $5x^2-13x-6=0$. $\Delta=(-13)^2-4\cdot5\cdot(-6)=169+120=289$, $\sqrt{289}=17$. $x=\frac{13\pm17}{10}$ → $x=3$ y $x=-\frac{4}{10}=-\frac25$.<br>Arriba queda $5(x-3)(x+\frac25)=(x-3)(5x+2)$.</li>
+<li><b>¡Las dos tienen $(x-3)$!</b> En $x=3$ arriba y abajo dan 0: <b>no es asíntota, es un hueco</b>. Simplifico (para $x\neq3$):
+$$f(x)=\frac{(x-3)(5x+2)}{2(x-3)(2x-1)}=\frac{5x+2}{4x-2}$$</li>
+<li><b>Altura del hueco:</b> reemplazo $x=3$ en la simplificada: $\frac{5\cdot3+2}{4\cdot3-2}=\frac{17}{10}=1{,}7$. Hueco en $(3;\,1{,}7)$.</li>
+<li><b>AV:</b> la otra que anula el denominador, $x=\frac12$. Arriba ahí vale $5\cdot\frac12+2=4{,}5\neq0$ → asíntota en $x=\frac12$.</li>
+<li><b>AH:</b> grados iguales (2 y 2): $y=\frac54=1{,}25$.</li>
+<li><b>Raíz:</b> $5x+2=0 \Rightarrow x=-\frac25$. <span class="note">El 3 también anulaba el numerador original, pero no es raíz porque está fuera del dominio.</span></li>
+<li><b>Ordenada:</b> $f(0)=\frac{-6}{6}=-1$.</li>
+<li><b>Imagen:</b> $\mathbb{R}-\{\frac54;\ \frac{17}{10}\}$. Se saca la AH (nunca la alcanza) y la altura del hueco (solo se alcanzaría en $x=3$, que está prohibido).</li>
+</ol></div>
+
+<div class="grid2">
+<figure><div class="fig sm"><canvas data-p="r1"></canvas></div><figcaption>1) $\frac{3}{2x+8}$</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="r2"></canvas></div><figcaption>2) $\frac{5x+15}{x+4}$</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="r3"></canvas></div><figcaption>3) con el hueco en $(3;\,1{,}7)$</figcaption></figure>
+</div>
+</div></details>
+</div></section>
+
+<!-- ============ 4 TRIGONOMETRICA ============ -->
+<section class="band" id="trigonometrica"><div class="wrap">
+<h2>4 · Función trigonométrica</h2>
+
+<h3>¿Qué son el seno y el coseno?</h3>
+<p>Imaginá una circunferencia de radio 1 con centro en el origen. Partís del punto de la derecha, $(1;\,0)$, y caminás sobre la circunferencia en sentido contrario a las agujas del reloj, girando un cierto <b>ángulo</b>. Llegás a un punto. Entonces:</p>
+<ul>
+<li><b>coseno</b> del ángulo = la coordenada $x$ de ese punto (cuánto está a la derecha o a la izquierda).</li>
+<li><b>seno</b> del ángulo = la coordenada $y$ de ese punto (cuánto está arriba o abajo).</li>
+</ul>
+<svg viewBox="0 0 420 320" role="img" aria-label="Circunferencia de radio 1 con los puntos de 0, π/2, π y 3π/2" style="width:100%;max-width:520px;display:block;margin:10px auto">
+<g style="font:600 14px 'Atkinson Hyperlegible',sans-serif">
+<line x1="70" y1="160" x2="350" y2="160" stroke="currentColor" stroke-width="1.2"/>
+<line x1="210" y1="30" x2="210" y2="290" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="210" cy="160" r="110" fill="none" style="stroke:var(--blue)" stroke-width="2.5"/>
+<line x1="210" y1="160" x2="265" y2="64.7" style="stroke:var(--ink)" stroke-width="2"/>
+<line x1="265" y1="64.7" x2="265" y2="160" style="stroke:var(--red)" stroke-width="2.5" stroke-dasharray="5 4"/>
+<line x1="210" y1="160" x2="265" y2="160" style="stroke:var(--green)" stroke-width="4"/>
+<circle cx="265" cy="64.7" r="5" style="fill:var(--ink)"/>
+<text x="272" y="118" style="fill:var(--red)">sen</text>
+<text x="237" y="180" text-anchor="middle" style="fill:var(--green)">cos</text>
+<text x="228" y="150" style="fill:var(--mute)" font-size="12">ángulo</text>
+<circle cx="320" cy="160" r="4.5" style="fill:var(--blue)"/><text x="326" y="152" style="fill:var(--blue)">0 → (1; 0)</text>
+<circle cx="210" cy="50" r="4.5" style="fill:var(--blue)"/><text x="218" y="42" style="fill:var(--blue)">π/2 → (0; 1)</text>
+<circle cx="100" cy="160" r="4.5" style="fill:var(--blue)"/><text x="94" y="152" text-anchor="end" style="fill:var(--blue)">π → (−1; 0)</text>
+<circle cx="210" cy="270" r="4.5" style="fill:var(--blue)"/><text x="218" y="292" style="fill:var(--blue)">3π/2 → (0; −1)</text>
+</g></svg>
+<p>De este dibujo salen <b>todas</b> las propiedades:</p>
+<ul>
+<li>Como el radio es 1, el punto nunca sale de −1 a 1: <b>seno y coseno siempre están entre −1 y 1</b>.</li>
+<li>Al dar una vuelta completa volvés al mismo lugar: los valores <b>se repiten cada vuelta</b>.</li>
+<li>Los valores clave salen de los 4 puntos marcados: en 0° el punto es $(1;\,0)$ → $\cos=1$, $\sen=0$. En 90° está arriba, $(0;\,1)$ → $\cos=0$, $\sen=1$. Y así.</li>
+</ul>
+
+<h3>Ángulos en radianes</h3>
+<p>Los ángulos se pueden medir en grados (una vuelta = 360°) o en <b>radianes</b> (una vuelta = $2\pi$). En estas funciones se usan radianes.</p>
+<p class="why"><b>¿Por qué $2\pi$?</b> El radián mide el ángulo por la longitud del arco recorrido sobre la circunferencia de radio 1. La circunferencia entera mide $2\pi\cdot\text{radio}=2\pi$. Entonces una vuelta es $2\pi$, media vuelta es $\pi$ (= 180°), y un cuarto es $\frac\pi2$ (= 90°).</p>
+<div class="box"><b>Cómo convertir</b>
+<b>De radianes a grados:</b> reemplazás $\pi$ por 180°. Ejemplo: $\frac{3\pi}{2}=\frac{3\cdot180°}{2}=270°$; $\frac{\pi}{6}=\frac{180°}{6}=30°$.<br>
+<b>De grados a radianes:</b> multiplicás por $\frac{\pi}{180}$. Ejemplo: $60°\cdot\frac{\pi}{180}=\frac{\pi}{3}$.</div>
+<div class="scroll"><table>
+<thead><tr><th>Grados</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr></thead>
+<tbody><tr><th>Radianes</th><td>$0$</td><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td><td>$\pi$</td><td>$\frac{3\pi}{2}$</td><td>$2\pi$</td></tr>
+<tr><th>$\sen$</th><td>0</td><td>$\frac12$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac{\sqrt3}{2}$</td><td>1</td><td>0</td><td>−1</td><td>0</td></tr>
+<tr><th>$\cos$</th><td>1</td><td>$\frac{\sqrt3}{2}$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac12$</td><td>0</td><td>−1</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p class="note">Lo imprescindible para graficar son las columnas de 0, $\frac\pi2$, $\pi$, $\frac{3\pi}2$ y $2\pi$. Las de 30°, 45° y 60° sirven para las raíces. En la calculadora, poné el modo <b>RAD</b> (radianes) si trabajás con $\pi$.</p>
+
+<h3>Los gráficos de seno y coseno</h3>
+<p>Si en el eje $x$ ponés el ángulo y en el eje $y$ el valor, “desenrollás” la circunferencia y aparece una <b>ola</b>:</p>
+<ul>
+<li><b>Seno</b> (azul): arranca en 0, sube a 1, vuelve a 0, baja a −1 y vuelve a 0.</li>
+<li><b>Coseno</b> (verde): arranca en 1, baja a 0, a −1, vuelve a 0 y a 1.</li>
+<li>Las dos tienen <b>período</b> $2\pi$ (lo que tarda la ola en repetirse) e <b>imagen</b> $[-1;\,1]$.</li>
+</ul>
+<div class="fig"><canvas data-p="sc" aria-label="Seno (azul) y coseno (verde)"></canvas></div>
+
+<h3>La forma general: qué hace cada letra</h3>
+<p style="text-align:center">$f(x)=A\cdot\sen(Bx+C)+D \qquad$ (igual con $\cos$)</p>
+<p>A lo que está dentro del paréntesis, $Bx+C$, lo vamos a llamar <b>“lo de adentro”</b> (o $u$). Cada letra modifica la ola básica de una manera. En cada gráfico, en gris está $\sen x$ original y en azul, el cambio:</p>
+<div class="grid2">
+<figure><div class="fig sm"><canvas data-p="pA"></canvas></div><figcaption><b>A = 2:</b> $2\sen x$. Cada valor se multiplica por 2: la ola va de −2 a 2. Si $A$ es negativo, los signos se invierten y la ola se da vuelta.</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="pD"></canvas></div><figcaption><b>D = 1:</b> $\sen x+1$. A cada valor le sumo 1: toda la ola sube 1. La recta $y=D$ es la <b>línea media</b>.</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="pB"></canvas></div><figcaption><b>B = 2:</b> $\sen(2x)$. La ola se comprime: completa una vuelta en $\pi$ en vez de $2\pi$. Período $T=\frac{2\pi}{B}$.</figcaption></figure>
+<figure><div class="fig sm"><canvas data-p="pC"></canvas></div><figcaption><b>C = −π/2:</b> $\sen(x-\frac\pi2)$. La ola se corre: empieza donde lo de adentro vale 0, o sea en $x=\frac\pi2$.</figcaption></figure>
+</div>
+<p class="why"><b>¿Por qué el período es $\frac{2\pi}{B}$?</b> La ola completa una vuelta cuando lo de adentro recorre de 0 a $2\pi$. Si lo de adentro es $Bx$, llega a $2\pi$ cuando $Bx=2\pi$, o sea $x=\frac{2\pi}{B}$. Con $B=2$, la vuelta se completa en $x=\pi$: el doble de rápido.</p>
+<p class="why"><b>¿Por qué la imagen es $[D-|A|;\ D+|A|]$?</b> El $\sen$ va de −1 a 1. Multiplicado por $A$, va de $-|A|$ a $|A|$. Sumando $D$, va de $D-|A|$ a $D+|A|$. Ejemplo: $2\sen(\dots)+1$ va de $1-2=-1$ a $1+2=3$.</p>
+
+<h3>La receta para graficar, con el porqué</h3>
+<p>La idea es simple: la ola básica tiene sus 5 puntos clave cuando lo de adentro vale $0,\ \frac\pi2,\ \pi,\ \frac{3\pi}2,\ 2\pi$. Entonces <b>busco en qué $x$ lo de adentro vale cada uno de esos números</b>.</p>
+<div class="box"><b>Receta</b>
+<ol>
+<li><b>Ángulo inicial:</b> lo de adentro $=0$: $Bx+C=0 \Rightarrow x_0=\dfrac{-C}{B}$. <span class="note">Ahí arranca la ola.</span></li>
+<li><b>Período:</b> $T=\dfrac{2\pi}{B}$. <span class="note">Lo que tarda en dar una vuelta.</span></li>
+<li><b>Ángulo final:</b> $x_f=x_0+T$. <span class="note">Es lo mismo que plantear lo de adentro $=2\pi$.</span></li>
+<li><b>Los 5 puntos:</b> dividís el período en 4 partes iguales (paso $\frac{T}{4}$): $x_0,\ x_0+\frac T4,\ x_0+\frac T2,\ x_0+\frac{3T}4,\ x_f$. <span class="note">Son los $x$ donde lo de adentro vale $0,\frac\pi2,\pi,\frac{3\pi}2,2\pi$: cada cuarto de período es un cuarto de vuelta.</span></li>
+<li><b>La altura de cada punto:</b> $A\cdot(\text{valor de la tabla básica})+D$.</li>
+<li>Unís con una ola suave. Si querés más de un período, repetís sumando $T$.</li>
+</ol></div>
+
+<h3>Cómo encontrar las raíces</h3>
+<p>Raíz = donde $f(x)=0$. El método:</p>
+<ol>
+<li><b>Despejá el seno (o coseno):</b> $A\sen(u)+D=0 \Rightarrow \sen(u)=\dfrac{-D}{A}$.<br><span class="note">Si ese número es mayor que 1 o menor que −1, <b>no hay raíces</b> (el seno nunca llega ahí): la ola no toca el eje $x$.</span></li>
+<li><b>Buscá los ángulos $u$</b> que dan ese valor, dentro de una vuelta $[0;\,2\pi)$. <b>Siempre hay dos</b> (salvo con 1 o −1):
+<ul><li>Primer ángulo $u_1$: de la tabla, o con la calculadora (tecla <b>SHIFT + sin</b>, que es $\sen^{-1}$).</li>
+<li>Para seno, el otro es $u_2=\pi-u_1$. <span class="note">En la circunferencia, dos puntos a la misma altura (mismo seno) son espejo izquierda-derecha.</span></li>
+<li>Para coseno, el otro es $u_2=2\pi-u_1$. <span class="note">Dos puntos con la misma $x$ (mismo coseno) son espejo arriba-abajo.</span></li></ul></li>
+<li><b>Despejá $x$</b> de lo de adentro: $Bx+C=u \Rightarrow x=\dfrac{u-C}{B}$.</li>
+<li>Las raíces se repiten cada período: se les suma $T$, $2T$...</li>
+</ol>
+<div class="box red"><b>Si el valor es negativo</b>
+Ejemplo: $\sen u=-\frac12$. La tabla dice que $\sen\frac\pi6=\frac12$ (positivo). El seno es negativo en la mitad de abajo de la circunferencia (entre $\pi$ y $2\pi$), así que los ángulos son $\pi+\frac\pi6=\frac{7\pi}{6}$ y $2\pi-\frac\pi6=\frac{11\pi}{6}$. Con la calculadora: $\sen^{-1}(-0{,}5)=-\frac\pi6$; sumándole $2\pi$ da $\frac{11\pi}6$, y el otro es $\pi-(-\frac\pi6)=\frac{7\pi}6$.</div>
+
+<div class="ex"><b>Ejemplo resuelto: $f(x)=2\sen\!\left(2x-\frac{\pi}{2}\right)+1$</b>
+<ol>
+<li><b>Identifico:</b> $A=2$, $B=2$, $C=-\frac\pi2$, $D=1$. Lo de adentro es $2x-\frac\pi2$.</li>
+<li><b>Imagen:</b> $[1-2;\ 1+2]=[-1;\,3]$. Línea media $y=1$.</li>
+<li><b>Ángulo inicial:</b> $2x-\frac\pi2=0 \Rightarrow 2x=\frac\pi2 \Rightarrow x_0=\frac{\pi}{4}$.</li>
+<li><b>Período:</b> $T=\frac{2\pi}{2}=\pi$. <b>Ángulo final:</b> $\frac\pi4+\pi=\frac{5\pi}{4}$. <b>Paso:</b> $\frac{T}{4}=\frac{\pi}{4}$.</li>
+<li><b>Tabla:</b>
+<div class="scroll"><table>
+<thead><tr><th>Lo de adentro</th><td>0</td><td>$\frac\pi2$</td><td>$\pi$</td><td>$\frac{3\pi}2$</td><td>$2\pi$</td></tr></thead>
+<tbody><tr><th>$x$</th><td>$\frac\pi4$</td><td>$\frac\pi2$</td><td>$\frac{3\pi}4$</td><td>$\pi$</td><td>$\frac{5\pi}4$</td></tr>
+<tr><th>$\sen$ básico</th><td>0</td><td>1</td><td>0</td><td>−1</td><td>0</td></tr>
+<tr><th>$2\cdot\sen+1$</th><td>1</td><td>3</td><td>1</td><td>−1</td><td>1</td></tr></tbody></table></div>
+<span class="note">Cada $x$ sale de sumar $\frac\pi4$ al anterior. Comprobación con $x=\frac\pi2$: lo de adentro $=2\cdot\frac\pi2-\frac\pi2=\frac\pi2$ ✓.</span></li>
+<li><b>Raíces:</b> $2\sen u+1=0 \Rightarrow \sen u=-\frac12$. Por el recuadro anterior: $u=\frac{7\pi}6$ y $u=\frac{11\pi}6$.<br>
+Despejo $2x-\frac\pi2=\frac{7\pi}6 \Rightarrow 2x=\frac{7\pi}6+\frac{3\pi}6=\frac{10\pi}6 \Rightarrow x=\frac{5\pi}{6}$.<br>
+$2x-\frac\pi2=\frac{11\pi}6 \Rightarrow 2x=\frac{14\pi}6 \Rightarrow x=\frac{7\pi}{6}$.<br>
+<span class="note">(Para sumar $\frac\pi2$ con sextos: $\frac\pi2=\frac{3\pi}6$.)</span></li>
+</ol>
+<div class="fig"><canvas data-p="te" aria-label="Gráfico de 2 sen(2x − π/2) + 1"></canvas></div>
+</div>
+
+<div class="lab"><b>Laboratorio: $f(x)=A\cdot\text{trig}(Bx+C)+D$</b>
+<div class="ctl">
+<label>Función<select id="tf"><option value="s">sen</option><option value="c">cos</option></select></label>
+<label>A <output id="tA_o"></output><input type="range" id="tA" min="-4" max="4" step="0.5" value="2"></label>
+<label>B <output id="tB_o"></output><input type="range" id="tB" min="0.5" max="6" step="0.5" value="2"></label>
+<label>C <output id="tC_o"></output><input type="range" id="tC" min="-12" max="12" step="1" value="-3"></label>
+<label>D <output id="tD_o"></output><input type="range" id="tD" min="-4" max="4" step="0.5" value="1"></label>
+</div>
+<div class="fig"><canvas data-lab="t" aria-label="Función trigonométrica del laboratorio"></canvas></div>
+<div class="out" id="tout" aria-live="polite"></div>
+</div>
+
+<details><summary>Tu práctica resuelta: ejercicio 5, paso a paso</summary><div>
+<div class="ex"><b>a) $F(x)=2\cos\!\left(3x+\frac{\pi}{6}\right)-1$</b>
+<ol>
+<li><b>Identifico:</b> $A=2$, $B=3$, $C=\frac\pi6$, $D=-1$. Lo de adentro: $3x+\frac\pi6$.</li>
+<li><b>Imagen:</b> $[-1-2;\ -1+2]=[-3;\,1]$. Línea media $y=-1$.</li>
+<li><b>Ángulo inicial:</b> $3x+\frac\pi6=0 \Rightarrow 3x=-\frac\pi6 \Rightarrow x_0=-\frac{\pi}{18}$ (dividir por 3 es multiplicar el denominador: $\frac{\pi}{6\cdot3}$).</li>
+<li><b>Período:</b> $T=\frac{2\pi}{3}$. <b>Ángulo final:</b> $-\frac{\pi}{18}+\frac{2\pi}{3}=-\frac{\pi}{18}+\frac{12\pi}{18}=\frac{11\pi}{18}$.</li>
+<li><b>Paso:</b> $\frac T4=\frac{2\pi}{12}=\frac\pi6=\frac{3\pi}{18}$. (Paso a dieciochoavos para sumar fácil.)</li>
+<li><b>Tabla:</b>
+<div class="scroll"><table>
+<thead><tr><th>Lo de adentro</th><td>0</td><td>$\frac\pi2$</td><td>$\pi$</td><td>$\frac{3\pi}2$</td><td>$2\pi$</td></tr></thead>
+<tbody><tr><th>$x$</th><td>$-\frac{\pi}{18}$</td><td>$\frac{2\pi}{18}=\frac{\pi}{9}$</td><td>$\frac{5\pi}{18}$</td><td>$\frac{8\pi}{18}=\frac{4\pi}{9}$</td><td>$\frac{11\pi}{18}$</td></tr>
+<tr><th>$\cos$ básico</th><td>1</td><td>0</td><td>−1</td><td>0</td><td>1</td></tr>
+<tr><th>$2\cos-1$</th><td>1</td><td>−1</td><td>−3</td><td>−1</td><td>1</td></tr></tbody></table></div></li>
+<li><b>Raíces:</b> $2\cos u-1=0 \Rightarrow 2\cos u=1 \Rightarrow \cos u=\frac12$.<br>
+De la tabla, $\cos\frac\pi3=\frac12$ → $u_1=\frac\pi3$. Como es coseno, $u_2=2\pi-\frac\pi3=\frac{5\pi}3$.<br>
+Despejo $x=\frac{u-C}{B}$:<br>
+$x=\dfrac{\frac\pi3-\frac\pi6}{3}=\dfrac{\frac{\pi}{6}}{3}=\dfrac{\pi}{18}$ · $\quad x=\dfrac{\frac{5\pi}3-\frac\pi6}{3}=\dfrac{\frac{9\pi}{6}}{3}=\dfrac{9\pi}{18}=\dfrac{\pi}{2}$.<br>
+<span class="key">Raíces: $\frac{\pi}{18}$ y $\frac{\pi}{2}$</span>, y se repiten sumando $\frac{2\pi}{3}$.</li>
+</ol>
+<div class="fig"><canvas data-p="t1"></canvas></div></div>
+
+<div class="ex"><b>b) $F(x)=-3\sen\!\left(5x-\frac{\pi}{2}\right)+2$</b>
+<ol>
+<li><b>Identifico:</b> $A=-3$, $B=5$, $C=-\frac\pi2$, $D=2$. Como $A$ es negativo, <b>la ola se da vuelta</b>: donde el seno básico sube, esta baja.</li>
+<li><b>Imagen:</b> $[2-3;\ 2+3]=[-1;\,5]$ (con $|A|=3$). Línea media $y=2$.</li>
+<li><b>Ángulo inicial:</b> $5x-\frac\pi2=0 \Rightarrow 5x=\frac\pi2 \Rightarrow x_0=\frac{\pi}{10}$.</li>
+<li><b>Período:</b> $T=\frac{2\pi}5=\frac{4\pi}{10}$. <b>Ángulo final:</b> $\frac{\pi}{10}+\frac{4\pi}{10}=\frac{5\pi}{10}=\frac\pi2$. <b>Paso:</b> $\frac{\pi}{10}$.</li>
+<li><b>Tabla:</b>
+<div class="scroll"><table>
+<thead><tr><th>Lo de adentro</th><td>0</td><td>$\frac\pi2$</td><td>$\pi$</td><td>$\frac{3\pi}2$</td><td>$2\pi$</td></tr></thead>
+<tbody><tr><th>$x$</th><td>$\frac{\pi}{10}$</td><td>$\frac{2\pi}{10}=\frac{\pi}{5}$</td><td>$\frac{3\pi}{10}$</td><td>$\frac{4\pi}{10}=\frac{2\pi}{5}$</td><td>$\frac{\pi}{2}$</td></tr>
+<tr><th>$\sen$ básico</th><td>0</td><td>1</td><td>0</td><td>−1</td><td>0</td></tr>
+<tr><th>$-3\sen+2$</th><td>2</td><td>$-3+2=-1$</td><td>2</td><td>$3+2=5$</td><td>2</td></tr></tbody></table></div></li>
+<li><b>Raíces:</b> $-3\sen u+2=0 \Rightarrow -3\sen u=-2 \Rightarrow \sen u=\frac23$.<br>
+$\frac23\approx0{,}667$ no está en la tabla, así que uso la calculadora en RAD: $\sen^{-1}(0{,}667)\approx0{,}73$ → $u_1\approx0{,}73$ (en grados, $\approx41{,}8°$).<br>
+Como es seno, $u_2=\pi-0{,}73\approx3{,}14-0{,}73=2{,}41$.<br>
+Despejo $x=\frac{u-C}{B}=\frac{u+\frac\pi2}{5}$, con $\frac\pi2\approx1{,}57$:<br>
+$x=\frac{0{,}73+1{,}57}{5}=\frac{2{,}30}{5}\approx0{,}46$ · $\quad x=\frac{2{,}41+1{,}57}{5}=\frac{3{,}98}{5}\approx0{,}80$.<br>
+<span class="key">Raíces: $x\approx0{,}46$ y $x\approx0{,}80$</span>, y se repiten sumando $\frac{2\pi}{5}\approx1{,}26$.<br>
+<span class="note">Control: están entre $x_0=\frac\pi{10}\approx0{,}31$ y $x_f=\frac\pi2\approx1{,}57$, o sea dentro del período ✓.</span></li>
+</ol>
+<div class="fig"><canvas data-p="t2"></canvas></div></div>
+</div></details>
+</div></section>
+
+<!-- ============ 5 COMPLEJOS ============ -->
+<section class="band" id="complejos" style="background:var(--paper)"><div class="wrap">
+<h2>5 · Números complejos</h2>
+
+<h3>¿Por qué existen?</h3>
+<p>Intentá resolver $x^2+1=0$. Despejando, $x^2=-1$. Pero ningún número real al cuadrado da negativo ($3^2=9$, $(-3)^2=9$). En los reales, esta ecuación no tiene solución. Es lo que pasaba en la cuadrática cuando $\Delta&lt;0$.</p>
+<p>Para poder resolverla, los matemáticos inventaron un número nuevo, la <b>unidad imaginaria</b> $i$, definida así:</p>
+<p style="text-align:center">$i^2=-1 \qquad\text{(o sea, } i=\sqrt{-1}\text{)}$</p>
+<p>Con eso, $\sqrt{-9}=\sqrt{9}\cdot\sqrt{-1}=3i$. Y la ecuación $x^2+4=0$ tiene solución: $x^2=-4 \Rightarrow x=\pm2i$. Comprobación: $(2i)^2=4\cdot i^2=4\cdot(-1)=-4$ ✓.</p>
+
+<h3>Cómo se escribe un complejo</h3>
+<p>Un número complejo tiene dos partes y se escribe en <b>forma binómica</b>:</p>
+<p style="text-align:center">$z=a+bi$</p>
+<ul>
+<li>$a$ es la <b>parte real</b> (el número sin $i$).</li>
+<li>$b$ es la <b>parte imaginaria</b> (el número que acompaña a la $i$).</li>
+</ul>
+<table class="stack">
+<thead><tr><th>Número</th><th>Parte real</th><th>Parte imaginaria</th></tr></thead>
+<tbody>
+<tr><td>$3-4i$</td><td>3</td><td>−4</td></tr>
+<tr><td>$7+i$</td><td>7</td><td>1 (la $i$ sola es $1i$)</td></tr>
+<tr><td>$5$</td><td>5</td><td>0 (es real: $5+0i$)</td></tr>
+<tr><td>$9i$</td><td>0</td><td>9</td></tr>
+</tbody></table>
+<div class="box red"><b>Ordená primero</b>
+Si te dan $Z_1=2i+5$, reescribilo como $5+2i$ (real primero). $Z_4=9i-4$ queda $-4+9i$. Así no te confundís de parte.</div>
+<p>Se pueden dibujar como el punto $(a;\,b)$ en un plano: la parte real en el eje horizontal y la imaginaria en el vertical (lo ves en el laboratorio).</p>
+
+<h3>La idea clave para operar</h3>
+<p class="why">Tratá a la $i$ <b>como si fuera una letra</b>, igual que la $x$ en álgebra. Sumás, restás y multiplicás con las mismas reglas de siempre. La única regla nueva es que <b>cada vez que aparece $i^2$, lo cambiás por $-1$</b>.<br>
+Por ejemplo, $(5+2i)+(3-4i)$ funciona igual que $(5+2x)+(3-4x)=8-2x$.</p>
+
+<h3>Suma y resta</h3>
+<p><b>Suma:</b> juntás las partes reales por un lado y las imaginarias por el otro.</p>
+<p class="note">$(1+3i)+(2-5i)=(1+2)+(3-5)i=3-2i$.</p>
+<p><b>Resta:</b> el signo menos afecta a <b>las dos partes</b> del segundo número. Primero sacás el paréntesis cambiando todos sus signos, después agrupás.</p>
+<p class="note">$(4+i)-(2-3i)=4+i-2+3i=(4-2)+(1+3)i=2+4i$.</p>
+<p class="why"><b>¿Por qué cambian los dos signos?</b> Restar $(2-3i)$ es restar 2 y también restar $-3i$. Y restar un negativo es sumar: $-(-3i)=+3i$.</p>
+
+<h3>Multiplicación</h3>
+<p>Propiedad distributiva: cada término del primero multiplica a cada término del segundo (4 multiplicaciones). Después reemplazás $i^2$ por $-1$ y agrupás.</p>
+<div class="ex"><b>Ejemplo: $(2+3i)(1-4i)$</b>
+<ol>
+<li>Las 4 multiplicaciones: $2\cdot1=2$; $\ 2\cdot(-4i)=-8i$; $\ 3i\cdot1=3i$; $\ 3i\cdot(-4i)=-12i^2$.</li>
+<li>Junto: $2-8i+3i-12i^2$.</li>
+<li>Cambio $i^2$ por $-1$: $-12i^2=-12\cdot(-1)=+12$.</li>
+<li>Queda $2-8i+3i+12$. Agrupo reales e imaginarias: $(2+12)+(-8+3)i=14-5i$.</li>
+</ol></div>
+
+<h3>El conjugado</h3>
+<p>El <b>conjugado</b> de un complejo es el mismo número con el signo de la parte imaginaria cambiado. Se escribe con una rayita arriba: el conjugado de $7+i$ es $\overline{7+i}=7-i$; el de $3-4i$ es $3+4i$.</p>
+<p class="why"><b>¿Para qué sirve?</b> Un número multiplicado por su conjugado <b>siempre da un número real</b> (sin $i$):<br>
+$(7+i)(7-i)=49-7i+7i-i^2=49-(-1)=49+1=50$.<br>
+Las $i$ se cancelan ($-7i+7i=0$) y el $-i^2$ se vuelve $+1$. En general, $(c+di)(c-di)=c^2+d^2$.</p>
+
+<h3>División</h3>
+<p>El objetivo es que el resultado quede en la forma $a+bi$. El problema es que abajo hay una $i$. Para sacarla, <b>multiplicás arriba y abajo por el conjugado del denominador</b>.</p>
+<p class="why"><b>¿Por qué se puede?</b> Multiplicar arriba y abajo por lo mismo no cambia el valor de una fracción (es como $\frac12=\frac24$). Y como abajo queda un número por su conjugado, el denominador se vuelve real.</p>
+<div class="ex"><b>Ejemplo: $\dfrac{5+i}{1-i}$</b>
+<ol>
+<li>El conjugado del denominador $1-i$ es $1+i$. Multiplico arriba y abajo: $\dfrac{(5+i)(1+i)}{(1-i)(1+i)}$.</li>
+<li><b>Abajo:</b> $1^2+1^2=2$.</li>
+<li><b>Arriba:</b> $5\cdot1+5\cdot i+i\cdot1+i\cdot i=5+5i+i+i^2=5+6i-1=4+6i$.</li>
+<li>Queda $\dfrac{4+6i}{2}$. Divido cada parte por 2: $\frac42+\frac62i=2+3i$.</li>
+</ol></div>
+
+<h3>Potencias de $i$</h3>
+<p>Calculemos las primeras, usando solo que $i^2=-1$:</p>
+<ul>
+<li>$i^1=i$</li>
+<li>$i^2=-1$</li>
+<li>$i^3=i^2\cdot i=(-1)\cdot i=-i$</li>
+<li>$i^4=i^2\cdot i^2=(-1)\cdot(-1)=1$</li>
+<li>$i^5=i^4\cdot i=1\cdot i=i$ ← ¡vuelve a empezar!</li>
+</ul>
+<p>Los resultados se repiten cada 4: $i,\ -1,\ -i,\ 1,\ i,\ -1,\ -i,\ 1\dots$</p>
+<div class="box"><b>Receta para $i^n$ con $n$ grande</b>
+<ol>
+<li>Dividí $n$ por 4 y quedate con el <b>resto</b> $r$ (puede ser 0, 1, 2 o 3).</li>
+<li>Entonces $i^n=i^r$: resto 0 → $1$ · resto 1 → $i$ · resto 2 → $-1$ · resto 3 → $-i$.</li>
+</ol>
+<b>¿Por qué?</b> Si $n=4\cdot k+r$, entonces $i^n=(i^4)^k\cdot i^r=1^k\cdot i^r=i^r$. Cada bloque de 4 vale 1 y no cambia nada.<br>
+<b>Truco:</b> para el resto alcanza con los <b>dos últimos dígitos</b> (porque 100 es múltiplo de 4). Ejemplo: $i^{3241}$ → miro 41 → $41=4\cdot10+1$ → resto 1 → $i^{3241}=i$.</div>
+
+<div class="lab"><b>Laboratorio: calculadora de complejos</b>
+<div class="ctl">
+<label>z = a + bi · a<input type="number" id="ca" value="5" step="any"></label>
+<label>b<input type="number" id="cb" value="2" step="any"></label>
+<label>Operación<select id="cop"><option value="+">z + w</option><option value="-">z − w</option><option value="*">z · w</option><option value="/">z ÷ w</option></select></label>
+<label>w = c + di · c<input type="number" id="cc" value="3" step="any"></label>
+<label>d<input type="number" id="cd" value="-4" step="any"></label>
+</div>
+<div class="fig"><canvas data-lab="c" aria-label="Plano complejo con z, w y el resultado"></canvas></div>
+<div class="out" id="cout" aria-live="polite"></div>
+<div class="ctl" style="margin-top:14px"><label>Potencia: iⁿ con n =<input type="number" id="in" value="3241" step="1" min="0"></label></div>
+<div class="out" id="iout" aria-live="polite"></div>
+</div>
+
+<details><summary>Tu práctica resuelta: ejercicio 6, paso a paso</summary><div>
+<p><b>Primero ordeno:</b> $Z_1=5+2i$, $\ Z_2=3-4i$, $\ Z_3=7+i$, $\ Z_4=-4+9i$.</p>
+<div class="ex"><b>1) $Z_1+Z_2$</b>
+<p>$(5+2i)+(3-4i)$. Reales: $5+3=8$. Imaginarias: $2+(-4)=-2$. Resultado: <span class="key">$8-2i$</span>.</p></div>
+<div class="ex"><b>2) $Z_3-Z_4$</b>
+<p>$(7+i)-(-4+9i)$. Saco el paréntesis cambiando los dos signos: $7+i+4-9i$. Reales: $7+4=11$. Imaginarias: $1-9=-8$. Resultado: <span class="key">$11-8i$</span>.</p></div>
+<div class="ex"><b>3) $Z_4\cdot Z_1$</b>
+<ol>
+<li>$(-4+9i)(5+2i)$. Las 4 multiplicaciones: $-4\cdot5=-20$; $\ -4\cdot2i=-8i$; $\ 9i\cdot5=45i$; $\ 9i\cdot2i=18i^2$.</li>
+<li>Junto: $-20-8i+45i+18i^2$.</li>
+<li>$18i^2=18\cdot(-1)=-18$.</li>
+<li>Agrupo: reales $-20-18=-38$; imaginarias $-8+45=37$. Resultado: <span class="key">$-38+37i$</span>.</li>
+</ol></div>
+<div class="ex"><b>4) $\dfrac{Z_2}{Z_3}=\dfrac{3-4i}{7+i}$</b>
+<ol>
+<li>Conjugado del denominador: $7-i$. Multiplico arriba y abajo: $\dfrac{(3-4i)(7-i)}{(7+i)(7-i)}$.</li>
+<li><b>Abajo:</b> $7^2+1^2=49+1=50$.</li>
+<li><b>Arriba:</b> $3\cdot7=21$; $\ 3\cdot(-i)=-3i$; $\ -4i\cdot7=-28i$; $\ -4i\cdot(-i)=4i^2=-4$. Junto: $21-3i-28i-4=17-31i$.</li>
+<li>$\dfrac{17-31i}{50}=\dfrac{17}{50}-\dfrac{31}{50}i=$ <span class="key">$0{,}34-0{,}62i$</span>.</li>
+</ol></div>
+<div class="ex"><b>5) $4i+5i^{256}-6i^{3241}+5i^{3186}-8$</b>
+<ol>
+<li>$i^{256}$: dos últimos dígitos 56; $56\div4=14$ exacto, resto 0 → $i^{256}=1$.</li>
+<li>$i^{3241}$: 41; $41=4\cdot10+1$, resto 1 → $i^{3241}=i$.</li>
+<li>$i^{3186}$: 86; $86=4\cdot21+2$, resto 2 → $i^{3186}=-1$.</li>
+<li>Reemplazo: $4i+5\cdot1-6\cdot i+5\cdot(-1)-8=4i+5-6i-5-8$.</li>
+<li>Agrupo: reales $5-5-8=-8$; imaginarias $4i-6i=-2i$. Resultado: <span class="key">$-8-2i$</span>.</li>
+</ol></div>
+</div></details>
+</div></section>
+<!-- ============ EXAMEN ============ -->
+<section class="band" id="examen"><div class="wrap">
+<h2>Para el examen: errores típicos</h2>
+<table class="stack">
+<thead><tr><th>Tema</th><th>Error común</th><th>Cómo evitarlo</th></tr></thead>
+<tbody>
+<tr><td>Cuadrática</td><td>Leer mal el signo del vértice o de las raíces.</td><td>$(x-3)$ → 3; $(x+3)$ → −3. Siempre al revés.</td></tr>
+<tr><td>Cuadrática</td><td>Olvidar la $a$ en la forma factorizada.</td><td>$2x^2+4x-6=\mathbf{2}(x+3)(x-1)$.</td></tr>
+<tr><td>Logarítmica</td><td>Dar ordenada al origen cuando 0 no está en el dominio.</td><td>Primero calculá el dominio, después fijate si el 0 entra.</td></tr>
+<tr><td>Logarítmica</td><td>No dar vuelta la desigualdad con $-x$.</td><td>Si dividís por un negativo, $&gt;$ pasa a $&lt;$.</td></tr>
+<tr><td>Racional</td><td>Poner asíntota donde hay hueco.</td><td>Si arriba y abajo se anulan en el mismo $x$, factorizá y simplificá.</td></tr>
+<tr><td>Trigonométrica</td><td>Período mal calculado.</td><td>$T=2\pi\div B$, el $C$ no interviene.</td></tr>
+<tr><td>Trigonométrica</td><td>Encontrar una sola raíz.</td><td>Por vuelta hay dos: $u$ y $\pi-u$ (seno) o $u$ y $2\pi-u$ (coseno).</td></tr>
+<tr><td>Complejos</td><td>Dejar $i^2$ sin reemplazar.</td><td>Cada vez que aparece $i^2$, cambialo por $-1$.</td></tr>
+<tr><td>Complejos</td><td>En la resta, cambiar solo el primer signo.</td><td>El menos se distribuye a la parte real y a la imaginaria.</td></tr>
+</tbody></table>
+<footer><p>Los ejercicios resueltos corresponden a tu práctica “Intensificación de 6to, 1er cuatrimestre 2026”. Los ejemplos de explicación son distintos a propósito, para que practiques el método.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+const PI=Math.PI;
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const fmt=n=>{if(Math.abs(n)<1e-9)n=0;return (Math.round(n*100)/100).toString().replace('.',',').replace('-','−')};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const pf=x=>{if(Math.abs(x)<1e-9)return '0';const r=x/PI;for(let d=1;d<=60;d++){const n=Math.round(r*d);if(Math.abs(r*d-n)<1e-6){const g=gcd(Math.abs(n),d),N=n/g,D=d/g,a=Math.abs(N);return (N<0?'−':'')+(a===1?'':a)+'π'+(D===1?'':'/'+D)}}return fmt(x)};
+const lg=(b,v)=>Math.log(v)/Math.log(b);
+const draws=[];
+
+function plot(cv,get){
+  const draw=()=>{
+    const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+    const dpr=window.devicePixelRatio||1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+    const c=get();const [x0,x1]=c.xr,[y0,y1]=c.yr;
+    const X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
+    const ink=col('--ink'),mute=col('--mute'),grid=col('--grid'),paper=col('--paper'),red=col('--red');
+    g.fillStyle=paper;g.fillRect(0,0,W,H);
+    const xs=c.xs||1,ys=c.ys||1,xo=c.xo||0,fx=c.fx||fmt;
+    g.strokeStyle=grid;g.lineWidth=1;const xt=[],yt=[];
+    for(let k=Math.ceil((x0-xo)/xs-1e-9);xo+k*xs<=x1+1e-9;k++){const x=xo+k*xs;xt.push(x);g.beginPath();g.moveTo(X(x),0);g.lineTo(X(x),H);g.stroke()}
+    for(let k=Math.ceil(y0/ys-1e-9);k*ys<=y1+1e-9;k++){const y=k*ys;yt.push(y);g.beginPath();g.moveTo(0,Y(y));g.lineTo(W,Y(y));g.stroke()}
+    g.strokeStyle=ink;g.lineWidth=1.4;
+    if(y0<=0&&y1>=0){g.beginPath();g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.stroke()}
+    if(x0<=0&&x1>=0){g.beginPath();g.moveTo(X(0),0);g.lineTo(X(0),H);g.stroke()}
+    g.fillStyle=mute;g.font='12px "Atkinson Hyperlegible",sans-serif';
+    const sx=Math.max(1,Math.ceil(46/(xs/(x1-x0)*W))),sy=Math.max(1,Math.ceil(22/(ys/(y1-y0)*H)));
+    const ly=Math.min(Math.max(Y(0)+15,14),H-5),lx=Math.min(Math.max(X(0)-5,30),W-5);
+    g.textAlign='center';xt.forEach((x,i)=>{if(i%sx||Math.abs(x)<1e-9||X(x)<16||X(x)>W-16)return;g.fillText(fx(x),X(x),ly)});
+    g.textAlign='right';yt.forEach((y,i)=>{if(i%sy||Math.abs(y)<1e-9||Y(y)<12||Y(y)>H-8)return;g.fillText(fmt(y),lx,Y(y)+4)});
+    g.setLineDash([6,5]);g.lineWidth=1.5;
+    g.strokeStyle=mute;(c.mid||[]).forEach(y=>{g.beginPath();g.moveTo(0,Y(y));g.lineTo(W,Y(y));g.stroke()});
+    g.strokeStyle=red;(c.va||[]).forEach(x=>{g.beginPath();g.moveTo(X(x),0);g.lineTo(X(x),H);g.stroke()});
+    (c.ha||[]).forEach(y=>{g.beginPath();g.moveTo(0,Y(y));g.lineTo(W,Y(y));g.stroke()});
+    g.setLineDash([]);
+    const span=y1-y0,N=Math.max(400,W*2);
+    (c.fn||[]).forEach(F=>{
+      g.strokeStyle=col(F.c||'--blue');g.lineWidth=F.w||2.6;g.lineJoin='round';g.beginPath();let pen=false,py=null;
+      for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N,y=F.f(x);
+        if(!isFinite(y)||y>y1+span*4||y<y0-span*4){pen=false;py=null;continue}
+        if(pen&&py!==null&&Math.abs(y-py)>span*1.2)pen=false;
+        pen?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y));pen=true;py=y}
+      g.stroke()});
+    (c.vec||[]).forEach(([x,y,cl])=>{const C=col(cl);g.strokeStyle=C;g.fillStyle=C;g.lineWidth=2.2;const ex=X(x),ey=Y(y),ox=X(0),oy=Y(0);g.beginPath();g.moveTo(ox,oy);g.lineTo(ex,ey);g.stroke();const a=Math.atan2(ey-oy,ex-ox);if(Math.hypot(ex-ox,ey-oy)>12){g.beginPath();g.moveTo(ex,ey);g.lineTo(ex-10*Math.cos(a-.4),ey-10*Math.sin(a-.4));g.lineTo(ex-10*Math.cos(a+.4),ey-10*Math.sin(a+.4));g.fill()}});
+    const labels=[];
+    (c.pt||[]).forEach(([x,y,t,cl])=>{const C=col(cl||'--red');g.fillStyle=C;g.beginPath();g.arc(X(x),Y(y),4.5,0,7);g.fill();if(t)labels.push([X(x),Y(y),t,C])});
+    (c.hole||[]).forEach(([x,y,t])=>{g.fillStyle=paper;g.strokeStyle=red;g.lineWidth=2;g.beginPath();g.arc(X(x),Y(y),5,0,7);g.fill();g.stroke();if(t)labels.push([X(x),Y(y),t,red])});
+    (c.tag||[]).forEach(([x,y,t,cl])=>labels.push([X(x),Y(y),t,col(cl),1]));
+    g.font='bold 13px "Atkinson Hyperlegible",sans-serif';g.textAlign='left';
+    labels.forEach(([px,py,t,C,center])=>{const w=g.measureText(t).width;let tx=center?px-w/2:px+8,ty=center?py:py-8;
+      if(tx+w>W-4)tx=px-8-w;if(tx<4)tx=4;if(ty-12<2)ty=py+20;if(ty>H-4)ty=H-6;
+      g.fillStyle=paper;g.globalAlpha=.85;g.fillRect(tx-3,ty-13,w+6,17);g.globalAlpha=1;g.fillStyle=C;g.fillText(t,tx,ty)});
+  };
+  draws.push(draw);const ro=new ResizeObserver(draw);ro.observe(cv);return draw;
+}
+
+const sn=Math.sin,cs=Math.cos;
+const S={
+ hero:{xr:[-8,9],yr:[-5,6.5],fn:[{f:x=>.5*(x-3)**2-4},{f:x=>lg(2,x+8)-2,c:'--green'},{f:x=>.6*sn(2*x)+5,c:'--red'}],tag:[[3,-4.6,'cuadrática','--blue'],[-4.2,.7,'logarítmica','--green'],[-5.5,3.8,'trigonométrica','--red']]},
+ qb:{xr:[-3,3],yr:[-1,5],fn:[{f:x=>x*x}],pt:[[-2,4,'(−2; 4)'],[-1,1,'(−1; 1)'],[0,0,'(0; 0)'],[1,1,'(1; 1)'],[2,4,'(2; 4)']]},
+ lb2:{xr:[-1,9],yr:[-4,4],fn:[{f:x=>lg(2,x)},{f:x=>lg(.5,x),c:'--green'}],va:[0],pt:[[1,0,'(1; 0)'],[.5,-1,'','--blue'],[2,1,'','--blue'],[4,2,'(4; 2)','--blue'],[8,3,'','--blue'],[2,-1,'','--green'],[4,-2,'(4; −2)','--green'],[.5,1,'','--green']]},
+ lsh:{xr:[-4,6],yr:[-3,4],fn:[{f:x=>lg(2,x),c:'--mute',w:2},{f:x=>lg(2,x+3)}],va:[-3],pt:[[1,0,'(1; 0)','--mute'],[-2,0,'(−2; 0)'],[2,1,'','--mute'],[-1,1,'','--blue']]},
+ rb:{xr:[-5,5],yr:[-5,5],fn:[{f:x=>1/x}],va:[0],ha:[0],pt:[[1,1,'(1; 1)','--blue'],[2,.5,'','--blue'],[.5,2,'','--blue'],[-1,-1,'(−1; −1)','--blue'],[-2,-.5,'','--blue'],[-.5,-2,'','--blue']]},
+ rh:{xr:[-3,4],yr:[-2,5],fn:[{f:x=>x+1}],hole:[[1,2,'hueco (1; 2)']]},
+ pA:{xr:[0,2*PI],yr:[-2.5,2.5],xs:PI/2,fx:pf,fn:[{f:sn,c:'--mute',w:2},{f:x=>2*sn(x)}]},
+ pD:{xr:[0,2*PI],yr:[-1.5,2.5],xs:PI/2,ys:.5,fx:pf,mid:[1],fn:[{f:sn,c:'--mute',w:2},{f:x=>sn(x)+1}]},
+ pB:{xr:[0,2*PI],yr:[-1.5,1.5],xs:PI/2,ys:.5,fx:pf,fn:[{f:sn,c:'--mute',w:2},{f:x=>sn(2*x)}],pt:[[PI,0,'termina en π']]},
+ pC:{xr:[0,2.5*PI],yr:[-1.5,1.5],xs:PI/2,ys:.5,fx:pf,fn:[{f:sn,c:'--mute',w:2},{f:x=>sn(x-PI/2)}],pt:[[PI/2,0,'empieza en π/2']]},
+ qe:{xr:[-2,8],yr:[-5,8],fn:[{f:x=>x*x-6*x+5}],mid:[],va:[],mid:[],va:[3],pt:[[3,-4,'vértice (3; −4)'],[1,0,'raíz 1'],[5,0,'raíz 5'],[0,5,'ordenada (0; 5)','--green'],[6,5,'(6; 5)','--green'],[2,-3,''],[4,-3,'']],tag:[[4.4,7,'eje x = 3','--red']]},
+ q1:{xr:[-5,5],yr:[-6,6],fn:[{f:x=>-(x*x)+4}],pt:[[0,4,'V(0; 4)'],[-2,0,'−2'],[2,0,'2']]},
+ q2:{xr:[-5,3],yr:[-9,6],fn:[{f:x=>2*x*x+4*x-6}],pt:[[-1,-8,'V(−1; −8)'],[-3,0,'−3'],[1,0,'1'],[0,-6,'(0; −6)']]},
+ q3:{xr:[-7,2],yr:[-2,10],fn:[{f:x=>(x+3)**2}],pt:[[-3,0,'V(−3; 0)'],[0,9,'(0; 9)']]},
+ q4:{xr:[-2,10],yr:[-10,6],ys:2,fn:[{f:x=>.5*x*x-4*x}],pt:[[4,-8,'V(4; −8)'],[0,0,'0'],[8,0,'8']]},
+ le:{xr:[-5,6],yr:[-3,4],fn:[{f:x=>lg(2,x+4)}],va:[-4],pt:[[-3.5,-1,''],[-3,0,'raíz −3'],[-2,1,''],[0,2,'(0; 2)'],[4,3,'(4; 3)']]},
+ l1:{xr:[-3,8],yr:[-3,3],fn:[{f:x=>lg(3,x+2)}],va:[-2],pt:[[-1,0,'raíz −1'],[0,lg(3,2),'(0; 0,63)'],[7,2,'']]},
+ l2:{xr:[-1,9],yr:[-3,4],fn:[{f:x=>lg(2,x-1)}],va:[1],pt:[[2,0,'raíz 2'],[3,1,''],[5,2,'']]},
+ l3:{xr:[-4,7],yr:[-3,3],fn:[{f:x=>lg(.5,x+3)}],va:[-3],pt:[[-2,0,'raíz −2'],[0,lg(.5,3),'(0; −1,58)'],[-2.5,1,'']]},
+ l4:{xr:[-9,2],yr:[-3,4],fn:[{f:x=>lg(2,-x-1)}],va:[-1],pt:[[-2,0,'raíz −2'],[-3,1,''],[-5,2,'']]},
+ re:{xr:[-8,6],yr:[-8,10],ys:2,fn:[{f:x=>(2*x-4)/(x+1)}],va:[-1],ha:[2],pt:[[2,0,'raíz 2'],[0,-4,'(0; −4)'],[-2,8,''],[-3,5,'']]},
+ r1:{xr:[-10,3],yr:[-4,4],fn:[{f:x=>3/(2*x+8)}],va:[-4],ha:[0],pt:[[0,.375,'(0; 0,375)']]},
+ r2:{xr:[-12,4],yr:[-6,16],ys:2,fn:[{f:x=>(5*x+15)/(x+4)}],va:[-4],ha:[5],pt:[[-3,0,'raíz −3'],[0,3.75,'(0; 3,75)']]},
+ r3:{xr:[-4,6],yr:[-5,6],fn:[{f:x=>(5*x+2)/(4*x-2)}],va:[.5],ha:[1.25],pt:[[-.4,0,'raíz −0,4'],[0,-1,'(0; −1)']],hole:[[3,1.7,'hueco (3; 1,7)']]},
+ sc:{xr:[-PI/4,2*PI+PI/4],yr:[-1.6,1.6],xs:PI/2,ys:.5,fx:pf,fn:[{f:sn},{f:cs,c:'--green'}],tag:[[PI/2,1.35,'sen','--blue'],[0.35,1.35,'cos','--green']]},
+ te:{xr:[0,1.5*PI],yr:[-2,4],xs:PI/4,fx:pf,mid:[1],fn:[{f:x=>2*sn(2*x-PI/2)+1}],pt:[[PI/4,1,'',  '--blue'],[PI/2,3,'(π/2; 3)','--blue'],[3*PI/4,1,'','--blue'],[PI,-1,'(π; −1)','--blue'],[5*PI/4,1,'','--blue'],[5*PI/6,0,'5π/6'],[7*PI/6,0,'7π/6']]},
+ t1:{xr:[-4*PI/18,14*PI/18],yr:[-4,2],xs:PI/6,xo:-PI/18,fx:pf,mid:[-1],fn:[{f:x=>2*cs(3*x+PI/6)-1}],pt:[[-PI/18,1,'','--blue'],[PI/9,-1,'','--blue'],[5*PI/18,-3,'(5π/18; −3)','--blue'],[4*PI/9,-1,'','--blue'],[11*PI/18,1,'','--blue'],[PI/18,0,'π/18'],[PI/2,0,'π/2']]},
+ t2:{xr:[0,6*PI/10],yr:[-2,6],xs:PI/10,fx:pf,mid:[2],fn:[{f:x=>-3*sn(5*x-PI/2)+2}],pt:[[PI/10,2,'','--blue'],[PI/5,-1,'(π/5; −1)','--blue'],[3*PI/10,2,'','--blue'],[2*PI/5,5,'(2π/5; 5)','--blue'],[PI/2,2,'','--blue'],[.4601,0,'≈0,46'],[.7965,0,'≈0,80']]}
+};
+document.querySelectorAll('canvas[data-p]').forEach(cv=>plot(cv,()=>S[cv.dataset.p]));
+
+const $=id=>document.getElementById(id);
+const v=id=>parseFloat($(id).value);
+const term=(n,s,first)=>{if(Math.abs(n)<1e-9)return '';const m=Math.abs(n),num=(Math.abs(m-1)<1e-9&&s)?'':fmt(m);return first?(n<0?'−':'')+num+s:` ${n<0?'−':'+'} ${num}${s}`};
+const poly=ts=>{let o='',f=true;ts.forEach(([n,s])=>{const r=term(n,s,f);if(r){o+=r;f=false}});return o||'0'};
+const sh=h=>Math.abs(h)<1e-9?'x':`(x ${h<0?'+':'−'} ${fmt(Math.abs(h))})`;
+const coef=a=>Math.abs(a-1)<1e-9?'':Math.abs(a+1)<1e-9?'−':fmt(a);
+const outs=()=>document.querySelectorAll('.ctl input[type=range]').forEach(r=>{const o=$(r.id+'_o');if(o)o.textContent=r.id==='tC'?pf(v('tC')*PI/6):fmt(v(r.id))});
+
+/* Cuadrática */
+let Q={};
+const qd=plot(document.querySelector('[data-lab=q]'),()=>Q.cfg);
+function qu(){let a=v('qa');if(a===0){a=.5;$('qa').value=.5}const h=v('qh'),k=v('qk'),b=-2*a*h,c=a*h*h+k,D=-4*a*k;
+ const pts=[[h,k,`V(${fmt(h)}; ${fmt(k)})`]];let fac;
+ if(D>1e-9){const r=Math.sqrt(-k/a),x1=h-r,x2=h+r;pts.push([x1,0,fmt(x1)],[x2,0,fmt(x2)]);fac=`y = ${coef(a)}${sh(x1)}${sh(x2)}`.replace('yx','y x')}
+ else if(Math.abs(D)<1e-9){fac=`y = ${coef(a)}${sh(h)}²`;}else fac='no tiene: Δ &lt; 0, la parábola no corta al eje x';
+ pts.push([0,c,`(0; ${fmt(c)})`,'--green']);
+ Q.cfg={xr:[-10,10],yr:[-10,10],ys:2,xs:1,fn:[{f:x=>a*(x-h)**2+k}],pt:pts};
+ const can=`y = ${coef(a)}${Math.abs(h)<1e-9?'x':sh(h)}²${Math.abs(k)<1e-9?'':` ${k<0?'−':'+'} ${fmt(Math.abs(k))}`}`;
+ $('qout').innerHTML=`<div><b>Canónica:</b> ${can}</div><div><b>Polinómica:</b> y = ${poly([[a,'x²'],[b,'x'],[c,'']])}</div><div><b>Factorizada:</b> ${fac}</div><div><b>Vértice:</b> (${fmt(h)}; ${fmt(k)}) · <b>Δ</b> = ${fmt(b*b-4*a*c)} · abre hacia ${a>0?'arriba ∪':'abajo ∩'}</div>`;
+ outs();qd()}
+['qa','qh','qk'].forEach(i=>$(i).addEventListener('input',qu));qu();
+
+/* Logarítmica */
+let L={};
+const ld=plot(document.querySelector('[data-lab=l]'),()=>L.cfg);
+function lu(){const b=v('lb'),c=v('lc'),bl=b===.5?'½':String(b);const pts=[[1-c,0,`raíz ${fmt(1-c)}`]];
+ let ord='no tiene (x = 0 no está en el dominio)';if(c>0){const y=lg(b,c);ord=`log<sub>${bl}</sub>(${fmt(c)}) ≈ ${fmt(y)}`;pts.push([0,y,`(0; ${fmt(y)})`,'--green'])}
+ pts.push([b-c,1,''],[1/b-c,-1,'']);
+ L.cfg={xr:[-8,10],yr:[-5,5],fn:[{f:x=>lg(b,x+c)}],va:[-c],pt:pts};
+ const arg=Math.abs(c)<1e-9?'x':`x ${c<0?'−':'+'} ${Math.abs(c)}`;
+ $('lout').innerHTML=`<div><b>f(x)</b> = log<sub>${bl}</sub>(${arg}) · ${b>1?'creciente':'decreciente'}</div><div><b>Dominio:</b> ${arg} &gt; 0 → x &gt; ${fmt(-c)} · <b>AV:</b> x = ${fmt(-c)}</div><div><b>Raíz:</b> ${arg} = 1 → x = ${fmt(1-c)} · <b>Ordenada:</b> ${ord}</div>`;
+ outs();ld()}
+$('lb').addEventListener('change',lu);$('lc').addEventListener('input',lu);lu();
+
+/* Racional */
+let R={};
+const rd=plot(document.querySelector('[data-lab=r]'),()=>R.cfg);
+function ru(){let a=v('ra'),b=v('rb'),c=v('rc'),d=v('rd');if(c===0){c=1;$('rc').value=1}
+ const av=-d/c,ah=a/c,deg=Math.abs(a*d-b*c)<1e-9;const pts=[];let txt;
+ const num=poly([[a,'x'],[b,'']]),den=poly([[c,'x'],[d,'']]);
+ if(deg){R.cfg={xr:[-10,10],yr:[-10,10],ys:2,fn:[{f:x=>ah}],hole:[[av,ah,'hueco']]};
+  txt=`<div><b>f(x)</b> = (${num}) / (${den})</div><div class="key">Arriba y abajo son proporcionales: se simplifica y queda la recta y = ${fmt(ah)} con un hueco en x = ${fmt(av)}.</div>`}
+ else{if(a!==0)pts.push([-b/a,0,`raíz ${fmt(-b/a)}`]);if(d!==0)pts.push([0,b/d,`(0; ${fmt(b/d)})`,'--green']);
+  R.cfg={xr:[-10,10],yr:[-10,10],ys:2,fn:[{f:x=>(a*x+b)/(c*x+d)}],va:[av],ha:[ah],pt:pts};
+  txt=`<div><b>f(x)</b> = (${num}) / (${den})</div><div><b>Dominio:</b> ℝ − {${fmt(av)}} · <b>AV:</b> x = ${fmt(av)} · <b>AH:</b> y = ${fmt(a)}/${fmt(c)} = ${fmt(ah)}</div><div><b>Imagen:</b> ℝ − {${fmt(ah)}} · <b>Raíz:</b> ${a!==0?'x = '+fmt(-b/a):'no tiene (el numerador nunca es 0)'} · <b>Ordenada:</b> ${d!==0?fmt(b/d):'no tiene (x = 0 es la asíntota)'}</div>`}
+ $('rout').innerHTML=txt;outs();rd()}
+['ra','rb','rc','rd'].forEach(i=>$(i).addEventListener('input',ru));ru();
+
+/* Trigonométrica */
+let T={};
+const td=plot(document.querySelector('[data-lab=t]'),()=>T.cfg);
+function tu(){const isS=$('tf').value==='s';let A=v('tA');if(A===0){A=.5;$('tA').value=.5}const B=v('tB'),C=v('tC')*PI/6,D=v('tD');
+ const F=isS?sn:cs,P=2*PI/B,x0=-C/B,xf=x0+P,nm=isS?'sen':'cos';
+ const keys=[0,1,2,3,4].map(i=>{const x=x0+i*P/4,y=A*F(i*PI/2)+D;return [Math.abs(x)<1e-9?0:x,Math.abs(y)<1e-9?0:y]});
+ const lo=D-Math.abs(A),hi=D+Math.abs(A);
+ T.cfg={xr:[x0-P/4,xf+P/4],yr:[lo-1,hi+1],xs:P/4,xo:x0,ys:hi-lo>8?2:1,fx:pf,mid:[D],fn:[{f:x=>A*F(B*x+C)+D}],pt:keys.map(([x,y])=>[x,y,'','--blue'])};
+ const inner=`${fmt(B)===`1`?'':fmt(B)}x${Math.abs(C)<1e-9?'':` ${C<0?'−':'+'} ${pf(Math.abs(C))}`}`;
+ $('tout').innerHTML=`<div><b>f(x)</b> = ${coef(A)}${nm}(${inner})${Math.abs(D)<1e-9?'':` ${D<0?'−':'+'} ${fmt(Math.abs(D))}`}</div>
+ <div><b>Ángulo inicial:</b> ${inner} = 0 → x₀ = ${pf(x0)} · <b>Período:</b> 2π / ${fmt(B)} = ${pf(P)} · <b>Ángulo final:</b> ${pf(xf)}</div>
+ <div><b>Imagen:</b> [${fmt(lo)}; ${fmt(hi)}] · <b>Puntos clave:</b> ${keys.map(([x,y])=>`(${pf(x)}; ${fmt(y)})`).join(' · ')}</div>`;
+ outs();td()}
+['tA','tB','tC','tD'].forEach(i=>$(i).addEventListener('input',tu));$('tf').addEventListener('change',tu);tu();
+
+/* Complejos */
+let K={};
+const kd=plot(document.querySelector('[data-lab=c]'),()=>K.cfg);
+const cf=(r,i)=>{const re=Math.abs(r)<1e-9?'':fmt(r);if(Math.abs(i)<1e-9)return re||'0';const m=Math.abs(i),im=(Math.abs(m-1)<1e-9?'':fmt(m))+'i';return re?`${re} ${i<0?'−':'+'} ${im}`:(i<0?'−':'')+im};
+function ku(){const a=v('ca')||0,b=v('cb')||0,c=v('cc')||0,d=v('cd')||0,op=$('cop').value;let r,i,how='';
+ if(op==='+'){r=a+c;i=b+d;how='real con real, imaginaria con imaginaria'}
+ else if(op==='-'){r=a-c;i=b-d;how='el menos afecta a las dos partes de w'}
+ else if(op==='*'){r=a*c-b*d;i=a*d+b*c;how=`distributiva: ${fmt(a*c)} ${fmt(a*d)}i ${fmt(b*c)}i ${fmt(b*d)}i² y como i² = −1, queda ${cf(r,i)}`}
+ else{const m=c*c+d*d;if(m===0){$('cout').innerHTML='<div class="key">No se puede dividir por 0.</div>';K.cfg={xr:[-6,6],yr:[-6,6],vec:[[a,b,'--blue']]};kd();return}
+  r=(a*c+b*d)/m;i=(b*c-a*d)/m;how=`multiplico arriba y abajo por el conjugado ${cf(c,-d)}; abajo queda ${fmt(c)}² + ${fmt(Math.abs(d))}² = ${fmt(m)}, arriba ${cf(a*c+b*d,b*c-a*d)}`}
+ const M=Math.max(4,...[a,b,c,d,r,i].map(Math.abs))+1.5,st=M>16?Math.ceil(M/8):1;
+ K.cfg={xr:[-M,M],yr:[-M,M],xs:st,ys:st,vec:[[a,b,'--blue'],[c,d,'--green'],[r,i,'--red']],pt:[[a,b,'z','--blue'],[c,d,'w','--green'],[r,i,'resultado']]};
+ $('cout').innerHTML=`<div><b style="color:var(--blue)">z</b> = ${cf(a,b)} · <b style="color:var(--green)">w</b> = ${cf(c,d)}</div><div><b style="color:var(--red)">Resultado:</b> ${cf(r,i)}</div><div class="note">${how}</div>`;kd()}
+['ca','cb','cc','cd'].forEach(x=>$(x).addEventListener('input',ku));$('cop').addEventListener('change',ku);ku();
+function iu(){const n=Math.floor(Math.abs(v('in')||0)),r=n%4,res=['1','i','−1','−i'][r];$('iout').innerHTML=`${n} ÷ 4 deja resto <b>${r}</b> → i<sup>${n}</sup> = i<sup>${r}</sup> = <b class="key">${res}</b>`}
+$('in').addEventListener('input',iu);iu();
+
+const redraw=()=>draws.forEach(d=>d());
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw)}catch(e){}
+if(document.fonts)document.fonts.ready.then(redraw);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body>
+</html>
